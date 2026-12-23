@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>附录 C 图卡 A4 四拼双面打印稿</title>
+<style>
+  @page {
+    size: A4 portrait;
+    margin: 0;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #dcdcdc; }
+  .sheet {
+    width: 210mm;
+    height: 297mm;
+    display: grid;
+    grid-template-columns: 105mm 105mm;
+    grid-template-rows: 148.5mm 148.5mm;
+    background: #fff;
+    page-break-after: always;
+    break-after: page;
+    overflow: hidden;
+  }
+  .cell {
+    position: relative;
+    width: 105mm;
+    height: 148.5mm;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+  .cell img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+  }
+  /* 极细裁切角线，方便裁纸后单独塑封 */
+  .crop {
+    position: absolute;
+    width: 4mm;
+    height: 4mm;
+    pointer-events: none;
+  }
+  .crop.tl { top: 0; left: 0; border-top: 0.2mm solid #bbb; border-left: 0.2mm solid #bbb; }
+  .crop.tr { top: 0; right: 0; border-top: 0.2mm solid #bbb; border-right: 0.2mm solid #bbb; }
+  .crop.bl { bottom: 0; left: 0; border-bottom: 0.2mm solid #bbb; border-left: 0.2mm solid #bbb; }
+  .crop.br { bottom: 0; right: 0; border-bottom: 0.2mm solid #bbb; border-right: 0.2mm solid #bbb; }
+  @media print {
+    body { background: #fff; }
+  }
+</style>
+</head>
+<body>
+<section class="sheet">
+    <div class="cell">
+      <img src="file:///home/odyy345/Documents/appendix_c_cards_svg-v2.2/C-01_%E5%81%9C%E4%B8%8B%E5%91%BC%E5%90%B8.svg" alt="C-01_停下呼吸.svg"/>
+      <span class="crop tl"></span>
+      <span class="crop tr"></span>
+      <span class="crop bl"></span>
+      <span class="crop br"></span>
+    </div>
+    <div class="cell">
+      <img src="file:///home/odyy345/Documents/appendix_c_cards_svg-v2.2/C-02_%E6%84%9F%E5%AE%98%E6%8E%A5%E5%9C%B054321.svg" alt="C-02_感官接地54321.svg"/>
+      <span class="crop tl"></span>
+      <span class="crop tr"></span>
+      <span class="crop bl"></span>
+      <span class="crop br"></span>
+    </div>
+    <div class="cell">
+      <img src="file:///home/odyy345/Documents/appendix_c_cards_svg-v2.2/C-03_%E5%BC%BA%E7%89%A9%E7%90%86%E6%8E%A5%E5%9C%B0.svg" alt="C-03_强物理接地.svg"/>
+      <span class="crop tl"></span>
+      <span class="crop tr"></span>
+      <span class="crop bl"></span>
+      <span class="crop br"></span>
+    </div>
+    <div class="cell">
+      <img src="file:///home/odyy345/Documents/appendix_c_cards_svg-v2.2/C-04_%E7%8E%B0%E5%AE%9E%E4%B8%8E%E6%97%B6%E9%97%B4%E9%94%9A%E5%AE%9A.svg" alt="C-04_现实与时间锚定.svg"/>
+      <span class="crop tl"></span>
+      <span class="crop tr"></span>
+      <span class="crop bl"></span>
+      <span class="crop br"></span>
+    </div></section><section class="sheet">
+    <div class="cell">
+      <img src="file:///home/odyy345/Documents/appendix_c_backs/C-02_%E8%83%8C%E9%9D%A2.svg" alt="C-02_背面.svg"/>
+      <span class="crop tl"></span>
+      <span class="crop tr"></span>
+      <span class="crop bl"></span>
+      <span class="crop br"></span>
+    </div>
+    <div class="cell">
+      <img src="file:///home/odyy345/Documents/appendix_c_backs/C-01_%E8%83%8C%E9%9D%A2.svg" alt="C-01_背面.svg"/>
+      <span class="crop tl"></span>
+      <span class="crop tr"></span>
+      <span class="crop bl"></span>
+      <span class="crop br"></span>
+    </div>
+    <div class="cell">
+      <img src="file:///home/odyy345/Documents/appendix_c_backs/C-04_%E8%83%8C%E9%9D%A2.svg" alt="C-04_背面.svg"/>
+      <span class="crop tl"></span>
+      <span class="crop tr"></span>
+      <span class="crop bl"></span>
+      <span class="crop br"></span>
+    </div>
+    <div class="cell">
+      <img src="file:///home/odyy345/Documents/appendix_c_backs/C-03_%E8%83%8C%E9%9D%A2.svg" alt="C-03_背面.svg"/>
+      <span class="crop tl"></span>
+      <span class="crop tr"></span>
+      <span class="crop bl"></span>
+      <span class="crop br"></span>
+    </div></section><section class="sheet">
+    <div class="cell">
+      <img src="file:///home/odyy345/Documents/appendix_c_cards_svg-v2.2/C-05_%E7%8E%AF%E5%A2%83%E9%99%8D%E5%99%AA%E8%BA%B2%E9%81%BF.svg" alt="C-05_环境降噪躲避.svg"/>
+      <span class="crop tl"></span>
+      <span class="crop tr"></span>
+      <span class="crop bl"></span>
+      <span class="crop br"></span>
+    </div>
+    <div class="cell">
+      <img src="file:///home/odyy345/Documents/appendix_c_cards_svg-v2.2/C-06_%E5%9F%BA%E7%A1%80%E9%9C%80%E6%B1%82%E6%8E%92%E6%9F%A5.svg" alt="C-06_基础需求排查.svg"/>
+      <span class="crop tl"></span>
+      <span class="crop tr"></span>
+      <span class="crop bl"></span>
+      <span class="crop br"></span>
+    </div>
+    <div class="cell">
+      <img src="file:///home/odyy345/Documents/appendix_c_cards_svg-v2.2/C-07_%E9%98%B2%E8%87%AA%E4%BC%A4%E4%B8%8E%E9%9A%94%E7%A6%BB.svg" alt="C-07_防自伤与隔离.svg"/>
+      <span class="crop tl"></span>
+      <span class="crop tr"></span>
+      <span class="crop bl"></span>
+      <span class="crop br"></span>
+    </div>
+    <div class="cell">
+      <img src="file:///home/odyy345/Documents/appendix_c_cards_svg-v2.2/C-08_%E7%8E%B0%E5%9C%A8%E7%BB%9D%E5%AF%B9%E4%B8%8D%E8%83%BD%E5%81%9A.svg" alt="C-08_现在绝对不能做.svg"/>
+      <span class="crop tl"></span>
+      <span class="crop tr"></span>
+      <span class="crop bl"></span>
+      <span class="crop br"></span>
+    </div></section><section class="sheet">
+    <div class="cell">
+      <img src="file:///home/odyy345/Documents/appendix_c_backs/C-06_%E8%83%8C%E9%9D%A2.svg" alt="C-06_背面.svg"/>
+      <span class="crop tl"></span>
+      <span class="crop tr"></span>
+      <span class="crop bl"></span>
+      <span class="crop br"></span>
+    </div>
+    <div class="cell">
+      <img src="file:///home/odyy345/Documents/appendix_c_backs/C-05_%E8%83%8C%E9%9D%A2.svg" alt="C-05_背面.svg"/>
+      <span class="crop tl"></span>
+      <span class="crop tr"></span>
+      <span class="crop bl"></span>
+      <span class="crop br"></span>
+    </div>
+    <div class="cell">
+      <img src="file:///home/odyy345/Documents/appendix_c_backs/C-08_%E8%83%8C%E9%9D%A2.svg" alt="C-08_背面.svg"/>
+      <span class="crop tl"></span>
+      <span class="crop tr"></span>
+      <span class="crop bl"></span>
+      <span class="crop br"></span>
+    </div>
+    <div class="cell">
+      <img src="file:///home/odyy345/Documents/appendix_c_backs/C-07_%E8%83%8C%E9%9D%A2.svg" alt="C-07_背面.svg"/>
+      <span class="crop tl"></span>
+      <span class="crop tr"></span>
+      <span class="crop bl"></span>
+      <span class="crop br"></span>
+    </div></section><section class="sheet">
+    <div class="cell">
+      <img src="file:///home/odyy345/Documents/appendix_c_cards_svg-v2.2/C-09_%E5%86%85%E9%83%A8%E5%91%BC%E5%8F%AB%E4%B8%8E%E4%BA%A4%E6%8E%A5.svg" alt="C-09_内部呼叫与交接.svg"/>
+      <span class="crop tl"></span>
+      <span class="crop tr"></span>
+      <span class="crop bl"></span>
+      <span class="crop br"></span>
+    </div>
+    <div class="cell">
+      <img src="file:///home/odyy345/Documents/appendix_c_cards_svg-v2.2/C-10_%E5%B0%8F%E6%9C%8B%E5%8F%8B%E5%AE%89%E5%85%A8%E6%8C%87%E5%BC%95.svg" alt="C-10_小朋友安全指引.svg"/>
+      <span class="crop tl"></span>
+      <span class="crop tr"></span>
+      <span class="crop bl"></span>
+      <span class="crop br"></span>
+    </div>
+    <div class="cell">
+      <img src="file:///home/odyy345/Documents/appendix_c_cards_svg-v2.2/C-11_%E6%88%B7%E5%A4%96%E8%BF%B7%E8%B7%AF%E5%9B%9E%E5%AE%B6.svg" alt="C-11_户外迷路回家.svg"/>
+      <span class="crop tl"></span>
+      <span class="crop tr"></span>
+      <span class="crop bl"></span>
+      <span class="crop br"></span>
+    </div>
+    <div class="cell">
+      <img src="file:///home/odyy345/Documents/appendix_c_cards_svg-v2.2/C-12_%E5%AF%BB%E6%B1%82%E5%A4%96%E9%83%A8%E5%B8%AE%E5%8A%A9.svg" alt="C-12_寻求外部帮助.svg"/>
+      <span class="crop tl"></span>
+      <span class="crop tr"></span>
+      <span class="crop bl"></span>
+      <span class="crop br"></span>
+    </div></section><section class="sheet">
+    <div class="cell">
+      <img src="file:///home/odyy345/Documents/appendix_c_backs/C-10_%E8%83%8C%E9%9D%A2.svg" alt="C-10_背面.svg"/>
+      <span class="crop tl"></span>
+      <span class="crop tr"></span>
+      <span class="crop bl"></span>
+      <span class="crop br"></span>
+    </div>
+    <div class="cell">
+      <img src="file:///home/odyy345/Documents/appendix_c_backs/C-09_%E8%83%8C%E9%9D%A2.svg" alt="C-09_背面.svg"/>
+      <span class="crop tl"></span>
+      <span class="crop tr"></span>
+      <span class="crop bl"></span>
+      <span class="crop br"></span>
+    </div>
+    <div class="cell">
+      <img src="file:///home/odyy345/Documents/appendix_c_backs/C-12_%E8%83%8C%E9%9D%A2.svg" alt="C-12_背面.svg"/>
+      <span class="crop tl"></span>
+      <span class="crop tr"></span>
+      <span class="crop bl"></span>
+      <span class="crop br"></span>
+    </div>
+    <div class="cell">
+      <img src="file:///home/odyy345/Documents/appendix_c_backs/C-11_%E8%83%8C%E9%9D%A2.svg" alt="C-11_背面.svg"/>
+      <span class="crop tl"></span>
+      <span class="crop tr"></span>
+      <span class="crop bl"></span>
+      <span class="crop br"></span>
+    </div></section><section class="sheet">
+    <div class="cell">
+      <img src="file:///home/odyy345/Documents/appendix_c_cards_svg-v2.2/C-13_%E9%9D%9E%E8%AF%AD%E8%A8%80%E6%B2%9F%E9%80%9A%E5%8D%A1.svg" alt="C-13_非语言沟通卡.svg"/>
+      <span class="crop tl"></span>
+      <span class="crop tr"></span>
+      <span class="crop bl"></span>
+      <span class="crop br"></span>
+    </div><div class="cell empty"></div><div class="cell empty"></div><div class="cell empty"></div></section><section class="sheet"><div class="cell empty"></div>
+    <div class="cell">
+      <img src="file:///home/odyy345/Documents/appendix_c_backs/C-13_%E8%83%8C%E9%9D%A2.svg" alt="C-13_背面.svg"/>
+      <span class="crop tl"></span>
+      <span class="crop tr"></span>
+      <span class="crop bl"></span>
+      <span class="crop br"></span>
+    </div><div class="cell empty"></div><div class="cell empty"></div></section>
+</body>
+</html>

@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="148mm" height="210mm" viewBox="0 0 148 210">
+  <!-- 基底背景 -->
+  <rect x="0" y="0" width="148" height="210" fill="#FAF8F5"/>
+
+  <!-- 外层安全边框 (15mm 边距) -->
+  <rect x="15" y="15" width="118" height="180" rx="5" ry="5"
+        fill="#FFFFFF" stroke="#222222" stroke-width="0.6"/>
+
+  <!-- 顶部识别区 -->
+  <rect x="22" y="23" width="24" height="10" rx="2.5" ry="2.5" fill="#E6EFF7"/>
+  <text x="34" y="30" text-anchor="middle" font-family="'Noto Sans CJK SC', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif"
+        font-size="5.5" font-weight="700" fill="#3A6EA5">C-11</text>
+
+  <rect x="49" y="23" width="24" height="10" rx="2.5" ry="2.5" fill="#F0EFEA"/>
+  <text x="61" y="29.8" text-anchor="middle" font-family="'Noto Sans CJK SC', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif"
+        font-size="3.8" font-weight="600" fill="#555555">户外应急</text>
+
+  <text x="126" y="29.8" text-anchor="end" font-family="'Noto Sans CJK SC', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif"
+        font-size="3.6" fill="#888888">背面 · BACK</text>
+
+  <text x="22" y="43" font-family="'Noto Sans CJK SC', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif"
+        font-size="6.2" font-weight="700" fill="#222222">户外迷路回家指引</text>
+
+  <line x1="22" y1="48" x2="126" y2="48" stroke="#DDDDDD" stroke-width="0.4"/>
+
+  <!-- 中部：个人应急手写备注区 -->
+  <text x="22" y="57" font-family="'Noto Sans CJK SC', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif"
+        font-size="3.8" font-weight="600" fill="#555555">个人补充 / 应急备注（可手写锚定物、联系人或提醒）</text>
+
+  <rect x="22" y="61" width="104" height="62" rx="3" ry="3"
+        fill="#FAF8F5" stroke="#CCCCCC" stroke-width="0.45" stroke-dasharray="2 1.5"/>
+
+  <!-- 4 条手写引导虚线 -->
+  <line x1="27" y1="75" x2="121" y2="75" stroke="#D5D2CA" stroke-width="0.35" stroke-dasharray="1.5 1.5"/>
+  <line x1="27" y1="88" x2="121" y2="88" stroke="#D5D2CA" stroke-width="0.35" stroke-dasharray="1.5 1.5"/>
+  <line x1="27" y1="101" x2="121" y2="101" stroke="#D5D2CA" stroke-width="0.35" stroke-dasharray="1.5 1.5"/>
+  <line x1="27" y1="114" x2="121" y2="114" stroke="#D5D2CA" stroke-width="0.35" stroke-dasharray="1.5 1.5"/>
+
+  <!-- 兜底跳转提示条 -->
+  <rect x="22" y="130" width="104" height="14" rx="2.5" ry="2.5"
+        fill="#E6EFF7" stroke="#3A6EA5" stroke-width="0.4"/>
+  <text x="27" y="138.6" font-family="'Noto Sans CJK SC', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif"
+        font-size="3.9" font-weight="600" fill="#222222">若无法操作打车或感到危险 → 翻到 C-12</text>
+
+  <!-- 底部版权与元数据分隔线 -->
+  <line x1="22" y1="154" x2="126" y2="154" stroke="#CCCCCC" stroke-width="0.45"/>
+
+  <!-- 左下角：必填元数据 -->
+  <text x="22" y="162" font-family="'Noto Sans CJK SC', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif"
+        font-size="4.0" font-weight="700" fill="#222222">《多意识体危机状态安全协议》附录 C · C-11</text>
+
+  <text x="22" y="169" font-family="'Noto Sans CJK SC', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif"
+        font-size="3.6" fill="#444444">作者署名：odyy345</text>
+
+  <text x="22" y="175.5" font-family="'Noto Sans CJK SC', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif"
+        font-size="3.6" fill="#444444">图卡绘制支持：Liminality系统</text>
+
+  <text x="22" y="182" font-family="'Noto Sans CJK SC', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif"
+        font-size="3.6" fill="#444444">发布协议：CC-BY-NC-SA 4.0</text>
+
+  <text x="22" y="188" font-family="'Noto Sans CJK SC', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif"
+        font-size="2.9" fill="#888888">署名-非商业性使用-相同方式共享 4.0 国际许可协议</text>
+
+  <!-- 右下角：极简锚点几何徽标（黑白打印友好） -->
+  <g transform="translate(115, 174)">
+    <circle cx="0" cy="0" r="9.5" fill="none" stroke="#222222" stroke-width="0.6"/>
+    <circle cx="0" cy="0" r="5.5" fill="none" stroke="#3A6EA5" stroke-width="0.6" stroke-dasharray="1.8 1.2"/>
+    <circle cx="0" cy="0" r="2.0" fill="#3A6EA5"/>
+    <line x1="0" y1="-11.5" x2="0" y2="-7.5" stroke="#222222" stroke-width="0.5"/>
+    <line x1="0" y1="7.5" x2="0" y2="11.5" stroke="#222222" stroke-width="0.5"/>
+    <line x1="-11.5" y1="0" x2="-7.5" y2="0" stroke="#222222" stroke-width="0.5"/>
+    <line x1="7.5" y1="0" x2="11.5" y2="0" stroke="#222222" stroke-width="0.5"/>
+  </g>
+</svg>

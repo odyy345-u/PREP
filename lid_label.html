@@ -1,0 +1,867 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8">
+  <title>盒盖内侧技术铭牌 - 多意识体危机状态安全协议 REV 01</title>
+  <style>
+    @page {
+      size: A4 landscape;
+      margin: 8mm;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Sarasa Gothic SC", "更纱黑体 SC", "Sarasa UI SC", "Source Han Sans SC", "思源黑体", "Noto Sans CJK SC", "方正黑体_GBK", sans-serif;
+      color: #000;
+      background: #fff;
+      width: 281mm;
+      height: 193mm;
+      margin: 0 auto;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    .mono {
+      font-family: "JetBrainsMono Nerd Font", "JetBrains Mono", "Sarasa Mono SC", "Sarasa Gothic SC", "Source Han Sans SC", "Noto Sans CJK SC", sans-serif;
+    }
+
+    .kaiti {
+      font-family: "方正楷体_GBK", "FZKai-Z03", "Kaiti SC", "STKaiti", serif;
+    }
+
+    /* 行内统一勾选框 */
+    .chk-inline {
+      display: inline-block;
+      width: 2.5mm;
+      height: 2.5mm;
+      border: 1pt solid #000;
+      vertical-align: -0.35mm;
+      margin-right: 1.2mm;
+    }
+
+    /* 整页画布 + 四角精密对位角标 */
+    .sheet {
+      position: relative;
+      width: 281mm;
+      height: 193mm;
+      padding: 5mm;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .corner {
+      position: absolute;
+      width: 5mm;
+      height: 5mm;
+      border-color: #000;
+      border-style: solid;
+    }
+
+    .corner.tl {
+      top: 0;
+      left: 0;
+      border-width: 1.5pt 0 0 1.5pt;
+    }
+
+    .corner.tr {
+      top: 0;
+      right: 0;
+      border-width: 1.5pt 1.5pt 0 0;
+    }
+
+    .corner.bl {
+      bottom: 0;
+      left: 0;
+      border-width: 0 0 1.5pt 1.5pt;
+    }
+
+    .corner.br {
+      bottom: 0;
+      right: 0;
+      border-width: 0 1.5pt 1.5pt 0;
+    }
+
+    /* 顶部微距标尺信息条 */
+    .top-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 7.5pt;
+      letter-spacing: 0.9pt;
+      padding-bottom: 2mm;
+      border-bottom: 2pt solid #000;
+      text-transform: uppercase;
+    }
+
+    .top-meta .dot {
+      display: inline-block;
+      width: 1.8mm;
+      height: 1.8mm;
+      background: #000;
+      margin: 0 2.5mm;
+      vertical-align: middle;
+    }
+
+    /* 主体双区容器（左：工业侧栏 / 右：主内容） */
+    .workspace {
+      display: flex;
+      flex: 1;
+      border-bottom: 2pt solid #000;
+    }
+
+    /* ================= 左侧工业规格栏 ================= */
+    .sidebar {
+      width: 44mm;
+      border-right: 1.5pt solid #000;
+      padding: 4mm 4mm 3.5mm 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      flex-shrink: 0;
+    }
+
+    .rev-block {
+      background: #000;
+      color: #fff;
+      padding: 3.5mm 3mm;
+      text-align: left;
+    }
+
+    .rev-kicker {
+      font-size: 7.5pt;
+      letter-spacing: 1.5pt;
+      border-bottom: 0.6pt solid #fff;
+      padding-bottom: 1.2mm;
+      margin-bottom: 1.5mm;
+    }
+
+    .rev-num {
+      font-size: 28pt;
+      font-weight: 700;
+      line-height: 1;
+      letter-spacing: -0.5pt;
+    }
+
+    .rev-sub {
+      font-size: 7.5pt;
+      margin-top: 2mm;
+      letter-spacing: 0.6pt;
+    }
+
+    .spec-list {
+      margin-top: 4mm;
+      border-top: 1pt solid #000;
+    }
+
+    .spec-row {
+      padding: 2mm 0;
+      border-bottom: 0.5pt solid #000;
+    }
+
+    .spec-label {
+      font-size: 6.8pt;
+      letter-spacing: 0.8pt;
+      margin-bottom: 0.6mm;
+    }
+
+    .spec-val {
+      font-size: 9pt;
+      font-weight: 700;
+    }
+
+    /* 配额编号区（已修复防换行） */
+    .serial-box {
+      border: 1.2pt solid #000;
+      padding: 2.5mm 2mm;
+      margin-top: 3mm;
+    }
+
+    .serial-label {
+      font-size: 6.6pt;
+      letter-spacing: 0.2pt;
+      white-space: nowrap;
+      margin-bottom: 1.5mm;
+    }
+
+    .serial-line {
+      font-size: 11pt;
+      font-weight: 700;
+      letter-spacing: 0.4pt;
+      text-align: center;
+      white-space: nowrap;
+      padding: 1mm 0;
+      border-top: 0.6pt dashed #000;
+      border-bottom: 0.6pt dashed #000;
+    }
+
+    /* 矢量条形码区（已修复防换行） */
+    .barcode-wrap {
+      margin-top: 3mm;
+      text-align: center;
+    }
+
+    .barcode-caption {
+      font-size: 6.2pt;
+      letter-spacing: 0.6pt;
+      white-space: nowrap;
+      margin-top: 1mm;
+    }
+
+    /* ================= 右侧主内容区 ================= */
+    .content {
+      flex: 1;
+      padding: 4mm 0 3.5mm 6mm;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    /* 大标题区 */
+    .hero {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      padding-bottom: 3.5mm;
+      border-bottom: 1.2pt solid #000;
+    }
+
+    .hero-title {
+      font-size: 22pt;
+      font-weight: 700;
+      letter-spacing: 1pt;
+      line-height: 1.15;
+    }
+
+    .hero-en {
+      font-size: 8.5pt;
+      letter-spacing: 1.6pt;
+      margin-top: 1.5mm;
+    }
+
+    .hero-tag {
+      border: 1.2pt solid #000;
+      padding: 1.5mm 3mm;
+      text-align: right;
+    }
+
+    .hero-tag-top {
+      font-size: 7pt;
+      letter-spacing: 1pt;
+    }
+
+    .hero-tag-main {
+      font-size: 10.5pt;
+      font-weight: 700;
+      margin-top: 0.5mm;
+    }
+
+    /* 中部双栏主体 */
+    .columns {
+      display: flex;
+      flex: 1;
+      margin-top: 4mm;
+    }
+
+    .col-left {
+      width: 55%;
+      padding-right: 6mm;
+      border-right: 0.8pt solid #000;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .col-right {
+      width: 45%;
+      padding-left: 6mm;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .sec-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1.5pt solid #000;
+      padding-bottom: 1.5mm;
+      margin-bottom: 3mm;
+    }
+
+    .sec-head-left {
+      display: flex;
+      align-items: center;
+    }
+
+    .sec-num {
+      background: #000;
+      color: #fff;
+      font-size: 8.5pt;
+      font-weight: 700;
+      padding: 0.6mm 2mm;
+      margin-right: 2.2mm;
+    }
+
+    .sec-title {
+      font-size: 11pt;
+      font-weight: 700;
+      letter-spacing: 0.5pt;
+    }
+
+    .sec-en {
+      font-size: 7pt;
+      letter-spacing: 1pt;
+    }
+
+    /* 左侧组件清单 */
+    .manifest-item {
+      display: flex;
+      align-items: flex-start;
+      padding: 2.4mm 0;
+      border-bottom: 0.5pt dashed #000;
+    }
+
+    .manifest-item:last-of-type {
+      border-bottom: none;
+    }
+
+    .chk {
+      width: 4.2mm;
+      height: 4.2mm;
+      border: 1.3pt solid #000;
+      margin-right: 3mm;
+      margin-top: 0.6mm;
+      flex-shrink: 0;
+    }
+
+    .m-body {
+      flex: 1;
+    }
+
+    .m-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+    }
+
+    .m-name {
+      font-size: 10pt;
+      font-weight: 700;
+    }
+
+    .m-code {
+      font-size: 7.5pt;
+      letter-spacing: 0.5pt;
+    }
+
+    .m-desc {
+      font-size: 8.3pt;
+      line-height: 1.45;
+      margin-top: 1mm;
+    }
+
+    .edition-picks {
+      margin-top: 1.5mm;
+      font-size: 8.2pt;
+      font-weight: 700;
+      display: flex;
+      gap: 4mm;
+    }
+
+    /* 方案 A：开源电子版 + 二维码双联模块 */
+    .repo-card {
+      margin-top: 2mm;
+      border: 1.2pt solid #000;
+      display: flex;
+      align-items: stretch;
+    }
+
+    .repo-info {
+      flex: 1;
+      padding: 2.2mm 3mm;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .repo-kicker {
+      font-size: 6.5pt;
+      letter-spacing: 0.9pt;
+      text-transform: uppercase;
+      border-bottom: 0.5pt solid #000;
+      padding-bottom: 0.8mm;
+      margin-bottom: 1.2mm;
+    }
+
+    .repo-label {
+      font-size: 8pt;
+      font-weight: 700;
+    }
+
+    .repo-url {
+      font-size: 9pt;
+      font-weight: 700;
+      letter-spacing: 0.2pt;
+      margin-top: 0.8mm;
+    }
+
+    .repo-qr {
+      width: 20mm;
+      height: 20mm;
+      border-left: 1.2pt solid #000;
+      padding: 1.5mm;
+      /* 强制留出扫码静区 */
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      background: #fff;
+    }
+
+    .repo-qr svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .qr-placeholder {
+      width: 100%;
+      height: 100%;
+      border: 0.6pt dashed #000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 6pt;
+      text-align: center;
+      line-height: 1.3;
+    }
+
+    /* 右侧启用规程 */
+    .step-item {
+      display: flex;
+      align-items: flex-start;
+      margin-bottom: 3.2mm;
+    }
+
+    .step-badge {
+      width: 5.5mm;
+      height: 5.5mm;
+      border: 1.2pt solid #000;
+      font-size: 8pt;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-right: 2.8mm;
+      margin-top: 0.3mm;
+      flex-shrink: 0;
+    }
+
+    .step-title {
+      font-size: 9.5pt;
+      font-weight: 700;
+      margin-bottom: 0.8mm;
+    }
+
+    .step-text {
+      font-size: 8.3pt;
+      line-height: 1.48;
+    }
+
+    /* 楷体寄语框 */
+    .quote-box {
+      border-left: 2.5pt solid #000;
+      padding: 1.5mm 0 1.5mm 3mm;
+      margin-top: 2mm;
+      font-size: 9.5pt;
+      line-height: 1.55;
+    }
+
+    /* ================= 底部警示带 + 质检栏 ================= */
+    .bottom-zone {
+      margin-top: 3.5mm;
+      display: flex;
+      align-items: stretch;
+    }
+
+    /* 航空风黑白斜纹警示条 */
+    .hazard-box {
+      flex: 1;
+      display: flex;
+      border: 1.2pt solid #000;
+      margin-right: 4mm;
+    }
+
+    /* 航空风黑白斜纹警示条（纯矢量 SVG 背景，杜绝打印驱动渐变错乱） */
+    .hazard-stripe {
+      width: 4.8mm;
+      flex-shrink: 0;
+      border-right: 1.2pt solid #000;
+      overflow: hidden;
+      line-height: 0;
+    }
+
+    .hazard-stripe svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .hazard-text {
+      padding: 2mm 3.2mm;
+      font-size: 7.8pt;
+      line-height: 1.48;
+    }
+
+    .hazard-text strong {
+      font-size: 8.2pt;
+    }
+
+    /* 右下角核验签 + 圆形质检章（已优化手写行距） */
+    .qc-panel {
+      width: 72mm;
+      border: 1.2pt solid #000;
+      display: flex;
+      align-items: center;
+      padding: 2mm 3mm;
+      flex-shrink: 0;
+    }
+
+    .qc-fields {
+      flex: 1;
+      font-size: 7.8pt;
+      line-height: 2.05;
+    }
+
+    .write-line {
+      display: inline-block;
+      border-bottom: 0.7pt solid #000;
+      height: 3.2mm;
+      vertical-align: -0.4mm;
+    }
+
+    .w-name {
+      width: 26mm;
+    }
+
+    .w-date {
+      width: 7.5mm;
+    }
+
+    .qc-stamp {
+      width: 16mm;
+      height: 16mm;
+      border: 1.2pt solid #000;
+      border-radius: 50%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      margin-left: 2.5mm;
+      flex-shrink: 0;
+      transform: rotate(-10deg);
+    }
+
+    .qc-stamp-top {
+      font-size: 6pt;
+      letter-spacing: 0.6pt;
+      border-bottom: 0.6pt solid #000;
+      padding-bottom: 0.5mm;
+    }
+
+    .qc-stamp-mid {
+      font-size: 8.5pt;
+      font-weight: 700;
+      margin: 0.5mm 0;
+    }
+
+    .qc-stamp-bot {
+      font-size: 5.5pt;
+      border-top: 0.6pt solid #000;
+      padding-top: 0.4mm;
+    }
+
+    /* 页脚极细联系栏 */
+    .foot-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 7.2pt;
+      padding-top: 1.8mm;
+      letter-spacing: 0.3pt;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="sheet">
+    <!-- 四角对位角标 -->
+    <div class="corner tl"></div>
+    <div class="corner tr"></div>
+    <div class="corner bl"></div>
+    <div class="corner br"></div>
+
+    <!-- 顶部技术铭牌条 -->
+    <div class="top-meta mono">
+      <div>DOC.ID: PREP-REV01-KIT <span class="dot"></span> NON-COMMERCIAL OPEN PROTOCOL</div>
+      <div>INNER LID SPECIFICATION LABEL <span class="dot"></span> A4 LANDSCAPE</div>
+    </div>
+
+    <!-- 主工作区 -->
+    <div class="workspace">
+
+      <!-- 左侧工业规格侧栏 -->
+      <aside class="sidebar">
+        <div>
+          <div class="rev-block">
+            <div class="rev-kicker mono">REVISION</div>
+            <div class="rev-num mono">REV 01</div>
+            <div class="rev-sub mono">ISSUED 2026.12.21</div>
+          </div>
+
+          <div class="spec-list">
+            <div class="spec-row">
+              <div class="spec-label mono">AUTHOR / MAINTAINER</div>
+              <div class="spec-val mono">@odyy345</div>
+            </div>
+            <div class="spec-row">
+              <div class="spec-label mono">LICENSE</div>
+              <div class="spec-val mono">CC BY-NC-SA 4.0</div>
+            </div>
+            <div class="spec-row">
+              <div class="spec-label mono">FORMAT</div>
+              <div class="spec-val">A4 活页 + PVC/350g 卡</div>
+            </div>
+          </div>
+
+          <div class="serial-box">
+            <div class="serial-label mono">BATCH QUOTA / 配额编号</div>
+            <div class="serial-line mono">NO. 01 / 15</div>
+          </div>
+        </div>
+
+        <!-- 极简矢量条形码 -->
+        <div class="barcode-wrap">
+          <svg width="100%" height="26" viewBox="0 0 140 26" xmlns="http://www.w3.org/2000/svg">
+            <g fill="#000">
+              <rect x="0" y="0" width="2.5" height="26" />
+              <rect x="4" y="0" width="1" height="26" />
+              <rect x="7" y="0" width="3" height="26" />
+              <rect x="12" y="0" width="1.5" height="26" />
+              <rect x="15" y="0" width="1" height="26" />
+              <rect x="18" y="0" width="3.5" height="26" />
+              <rect x="23" y="0" width="1" height="26" />
+              <rect x="26" y="0" width="2" height="26" />
+              <rect x="30" y="0" width="1" height="26" />
+              <rect x="33" y="0" width="3" height="26" />
+              <rect x="38" y="0" width="1.5" height="26" />
+              <rect x="42" y="0" width="2.5" height="26" />
+              <rect x="46" y="0" width="1" height="26" />
+              <rect x="49" y="0" width="1.5" height="26" />
+              <rect x="52" y="0" width="3.5" height="26" />
+              <rect x="58" y="0" width="1" height="26" />
+              <rect x="61" y="0" width="2" height="26" />
+              <rect x="65" y="0" width="3" height="26" />
+              <rect x="70" y="0" width="1" height="26" />
+              <rect x="73" y="0" width="2.5" height="26" />
+              <rect x="77" y="0" width="1.5" height="26" />
+              <rect x="81" y="0" width="1" height="26" />
+              <rect x="84" y="0" width="3.5" height="26" />
+              <rect x="89" y="0" width="1.5" height="26" />
+              <rect x="93" y="0" width="2" height="26" />
+              <rect x="97" y="0" width="1" height="26" />
+              <rect x="100" y="0" width="3" height="26" />
+              <rect x="105" y="0" width="1.5" height="26" />
+              <rect x="108" y="0" width="2" height="26" />
+              <rect x="112" y="0" width="1" height="26" />
+              <rect x="115" y="0" width="3.5" height="26" />
+              <rect x="120" y="0" width="1" height="26" />
+              <rect x="123" y="0" width="2.5" height="26" />
+              <rect x="127" y="0" width="1.5" height="26" />
+              <rect x="131" y="0" width="1" height="26" />
+              <rect x="134" y="0" width="3" height="26" />
+              <rect x="138.5" y="0" width="1.5" height="26" />
+            </g>
+          </svg>
+          <div class="barcode-caption mono">*PREP-REV01-KIT*</div>
+        </div>
+      </aside>
+
+      <!-- 右侧主内容 -->
+      <main class="content">
+        <!-- 标题头 -->
+        <header class="hero">
+          <div>
+            <div class="hero-title">多意识体危机状态安全协议</div>
+            <div class="hero-en mono">PLURAL RESPONSE &amp; EMERGENCY PROTOCOL // PHYSICAL KIT MANIFEST</div>
+          </div>
+          <div class="hero-tag">
+            <div class="hero-tag-top mono">KIT CLASSIFICATION</div>
+            <div class="hero-tag-main">实体应急套组 · 盒内清点单</div>
+          </div>
+        </header>
+
+        <!-- 中部两栏 -->
+        <div class="columns">
+          <!-- 左栏：盒内清单 -->
+          <section class="col-left">
+            <div>
+              <div class="sec-head">
+                <div class="sec-head-left">
+                  <span class="sec-num mono">01</span>
+                  <span class="sec-title">盒内组件清点</span>
+                </div>
+                <span class="sec-en mono">PACKING MANIFEST</span>
+              </div>
+
+              <div class="manifest-item">
+                <div class="chk"></div>
+                <div class="m-body">
+                  <div class="m-top">
+                    <span class="m-name">实体活页手册内页 + 30 孔活页夹外壳 × 1 套</span>
+                    <span class="m-code mono">ITEM-01</span>
+                  </div>
+                  <div class="m-desc">防运输撕裂孔位已做分离封装；双面“有意留空”分页与阶梯切口标，可按需抽换小节。</div>
+                  <div class="edition-picks">
+                    <span><span class="chk-inline"></span>完整版（190P 含三层正文）</span>
+                    <span><span class="chk-inline"></span>精简版（148P 仅逐步解释版）</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="manifest-item">
+                <div class="chk"></div>
+                <div class="m-body">
+                  <div class="m-top">
+                    <span class="m-name">附录 C 实体塑料图形引导卡 × 1 套（13 张）</span>
+                    <span class="m-code mono">ITEM-02</span>
+                  </div>
+                  <div class="m-desc">编号 C-01 至 C-13（100×140mm 防水硬卡），专供严重解离、失语或无法阅读文字时兜底。</div>
+                </div>
+              </div>
+
+              <div class="manifest-item">
+                <div class="chk"></div>
+                <div class="m-body">
+                  <div class="m-top">
+                    <span class="m-name">致首批持有者签名信 + A6 战术/装订双卡</span>
+                    <span class="m-code mono">ITEM-03</span>
+                  </div>
+                  <div class="m-desc">含 230g 编写组签名信、350g 装订与桌面锚定立卡、图卡舱速查盖板（背附随身急救卡）及附录页。</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 方案 A：开源电子版 + 二维码双联模块 -->
+            <div class="repo-card">
+              <div class="repo-info">
+                <div class="repo-kicker mono">DIGITAL REPOSITORY // SCAN FOR UPDATES</div>
+                <div>
+                  <div class="repo-label">开源电子版 / 最新版图卡下载</div>
+                  <div class="repo-url mono">https://openlist.odyy345.com/PREP</div>
+                </div>
+              </div>
+              <div class="repo-qr">
+                <!-- 将 segno 生成的 openlist_qr.svg 中的 <svg>...</svg> 替换下方占位框 -->
+                <div class="qr-placeholder mono">QR<br>SVG</div>
+              </div>
+            </div>
+          </section>
+
+          <!-- 右栏：启用规程 -->
+          <section class="col-right">
+            <div>
+              <div class="sec-head">
+                <div class="sec-head-left">
+                  <span class="sec-num mono">02</span>
+                  <span class="sec-title">启用与隐私规程</span>
+                </div>
+                <span class="sec-en mono">DEPLOYMENT</span>
+              </div>
+
+              <div class="step-item">
+                <div class="step-badge mono">01</div>
+                <div>
+                  <div class="step-title">先在清醒时填写与物理裁剪</div>
+                  <div class="step-text">状态稳定时将文中 [ ] 留白替换为具体位置与联系人；用不上的共病章节可直接整节抽走，不破坏整书编号。</div>
+                </div>
+              </div>
+
+              <div class="step-item">
+                <div class="step-badge mono">02</div>
+                <div>
+                  <div class="step-title">严格执行隐私隔离与封面伪装</div>
+                  <div class="step-text">与不知情者同住或高风险期，请按第 00.004 节制作脱敏版，隐去精确门牌、药盒位置与密码提示；严禁将已填版本上传公开网络。</div>
+                </div>
+              </div>
+
+              <div class="step-item">
+                <div class="step-badge mono">03</div>
+                <div>
+                  <div class="step-title">定期核验与多端同步</div>
+                  <div class="step-text">建议每 3 个月核对一次；搬家、调药或更换联系人后 7 天内同步更新纸质页与手机备份。</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="quote-box kaiti">
+              “真心希望这本手册里最沉重的那几章，在你的余生中永远不会派上用场；倘若真有风浪来袭，愿这些提前写下的文字，能稳稳接住此刻的你。”
+            </div>
+          </section>
+        </div>
+
+        <!-- 底部警示带 + 质检栏 -->
+        <div class="bottom-zone">
+          <div class="hazard-box">
+            <div class="hazard-stripe">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 12 60" preserveAspectRatio="none">
+                <defs>
+                  <pattern id="lid-hz" width="8" height="8" patternUnits="userSpaceOnUse">
+                    <path d="M-2,2 L2,-2 M-2,10 L10,-2 M6,10 L10,6" stroke="#000000" stroke-width="2.6" />
+                  </pattern>
+                </defs>
+                <rect x="0" y="0" width="12" height="60" fill="url(#lid-hz)" />
+              </svg>
+            </div>
+            <div class="hazard-text">
+              <strong>医疗与安全边界：</strong>本套组仅用于日常应急预案整理、低认知负荷下的现实锚定与防损辅助，不构成医疗诊断、用药建议或心理治疗方案，不能替代医院急诊与专业危机干预。如遇严重外伤、过量服药、急性自伤冲动或现实人身威胁，请立即拨打
+              <strong>120 / 110</strong> 或当地 24 小时心理援助热线。
+            </div>
+          </div>
+
+          <div class="qc-panel">
+            <div class="qc-fields">
+              <div>核验人：<span class="write-line w-name"></span></div>
+              <div>封箱日：<span class="mono">2026 /</span> <span class="write-line w-date"></span> <span
+                  class="mono">/</span> <span class="write-line w-date"></span></div>
+              <div>封装状态：<span class="chk-inline"></span>完好 &nbsp;<span class="chk-inline"></span>加固</div>
+            </div>
+            <div class="qc-stamp mono">
+              <div class="qc-stamp-top">DISPATCH</div>
+              <div class="qc-stamp-mid">PASS</div>
+              <div class="qc-stamp-bot">REV 01</div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <!-- 底部极细联系条 -->
+    <footer class="foot-meta">
+      <div>反馈与修订（仅收集文档建议，不提供实时危机干预）：<span class="mono">odyy345@odyy345.com</span> ｜ QQ 群 <span
+          class="mono">1137303483</span></div>
+      <div class="mono">KEEP CALM · STAY ANCHORED · STAY SAFE</div>
+    </footer>
+  </div>
+
+</body>
+
+</html>

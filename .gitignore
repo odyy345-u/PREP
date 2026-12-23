@@ -1,0 +1,58 @@
+# ==============================================================================
+# PREP 开源实体发布版工程 (.gitignore)
+# 注意：本工程根目录包含原始母版 PDF（厂家刀图、附录C设计大纲）、源 .docx、原始 SVG 与签名扫描件，
+# 因此切勿全局粗暴忽略 *.pdf / *.docx / *.svg，仅精确忽略编译产物与临时文件。
+# ==============================================================================
+
+# 1. 一键构建输出目录 (./build_dist_print.sh 默认产物目录)
+/dist/
+/build/
+/out/
+/output/
+
+# 2. 单脚本直接运行时的默认根目录编译产物（保留厂家原始刀图 PDF 与设计大纲 PDF）
+/prep_*.pdf
+/prep_*.svg
+/prep_*.png
+/appendix_c_4up_a4_duplex.pdf
+/appendix_c_pvc_*.pdf
+/preview_guides.pdf
+/QRH_Swiss_*.pdf
+/ref.pdf
+/*_待测量.docx
+/*_待测量.pdf
+/*_排版完成.docx
+/*_QRH_Swiss_*.pdf
+
+# 3. WPS / LibreOffice / MS Word 文档临时锁文件
+.~lock.*
+.~*.docx
+~$*.docx
+~$*.doc
+
+# 4. Python / uv 虚拟环境与字节码缓存
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+ENV/
+.uv/
+.python-version
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# 5. 操作系统、编辑器与临时文件
+.DS_Store
+Thumbs.db
+Desktop.ini
+*~
+*.swp
+*.swo
+*.tmp
+*.bak
+*.log
+.idea/
+.vscode/
