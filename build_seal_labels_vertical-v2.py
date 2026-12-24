@@ -600,7 +600,7 @@ def render_label(
     date_html = (
         f'<div class="signoff-date-guide mono">{seal_date}</div>'
         if seal_date
-        else '<div class="signoff-date-guide mono">2026 &nbsp;/&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</div>'
+        else '<div class="signoff-date-guide mono">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</div>'
     )
 
     return f"""
@@ -634,7 +634,7 @@ def render_label(
               </td>
               <td>
                 <div class="meta-k">ISSUED</div>
-                <div class="meta-v">{issued}</div>
+                <div class="meta-v">{issued if issued.strip() else "&nbsp;"}</div>
               </td>
             </tr>
             <tr>
@@ -779,9 +779,9 @@ def main() -> None:
     parser.add_argument("--count", type=int, default=15, help="总标签数量（默认 15，A4 横版每页 3 拼，共 5 页）")
     parser.add_argument("--doc-id", type=str, default=DEFAULT_DOC_ID, help="文档编号（默认 PREP-REV01-KIT）")
     parser.add_argument("--rev", type=str, default="REV 01", help="修订版本（默认 REV 01）")
-    parser.add_argument("--issued", type=str, default="2026.12.18", help="发布日期（默认 2026.12.18）")
+    parser.add_argument("--issued", type=str, default="2026.12.24", help="版本发布日期（默认 2026.12.24）")
     parser.add_argument("--inspector", type=str, default="", help="核验人（默认留白方便手写，也可传入如 @odyy345）")
-    parser.add_argument("--seal-date", type=str, default="", help="封箱日期（默认留白 2026 /   /   方便手写）")
+    parser.add_argument("--seal-date", type=str, default="", help="封箱日期（默认留白   /   /   方便手写）")
     parser.add_argument("--url", type=str, default=DEFAULT_URL, help="二维码与数字仓库链接")
     parser.add_argument("-o", "--output", type=Path, default=Path("dist/03_单本盒不干胶套件_34x26x6cm/prep_seal_labels_vertical_v2_a4.pdf"), help="输出 PDF 文件路径")
     args = parser.parse_args()

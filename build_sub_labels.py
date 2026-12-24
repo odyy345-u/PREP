@@ -17,7 +17,7 @@ DOC.ID: PREP-REV01-SUB
 - 页面：A4 竖版（210 × 297 mm），纯黑油墨 + 透明底色（专为浅色牛皮不干胶设计）
 - 拼版：每张 A4 联拼 2 套完整盒内/盒外子标签（15 套仅需 8 张 A4，20 套仅需 10 张 A4）
 - 每套包含 4 枚精密裁切标签：
-  1. SUB-01 内页防潮包跨口封签（194 × 46 mm）：版本勾选（190P/148P）+ 配额号 + 分3叠装订防撕裂警示
+  1. SUB-01 内页防潮包跨口封签（194 × 46 mm）：版本勾选（182P/146P）+ 配额号 + 分3叠装订防撕裂警示
   2. SUB-02 附录 C 图卡束口封签（100 × 50 mm）：13 张防水 PVC 图形引导卡标识
   3. SUB-04 飞机盒外盖防压防潮角标（90 × 50 mm）：严格去敏感词（零“多意识体/危机”字样），保护收件与居家隐私
   4. SUB-03 30孔活页夹可选书脊识别贴（外载具卡 194 × 28 mm，内含 154 × 17 mm 半切/沿线剪书脊贴；保留底纸随盒附赠，供持有者自主决定是否启用或保持空白封面伪装）
@@ -481,8 +481,8 @@ def render_kit_set(serial_str: str, hz_wide: str, hz_narrow: str) -> str:
 
         <div class="s01-mid">
           <div class="s01-editions">
-            <span><span class="chk-inline"></span>完整版 FULL（190P / 95张）</span>
-            <span><span class="chk-inline"></span>精简版 STREAMLINED（148P / 74张）</span>
+            <span><span class="chk-inline"></span>完整版 FULL（182P / 91张）</span>
+            <span><span class="chk-inline"></span>精简版 STREAMLINED（146P / 73张）</span>
           </div>
           <span class="s01-spec mono">80G CREAM DOWLING PAPER · A4</span>
         </div>

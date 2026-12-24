@@ -767,7 +767,7 @@ def render_a6_01_back(year: str = "2027") -> str:
               <span class="anc-name">看日期 · 确认当下安全</span>
             </div>
             <div class="anc-desc kai">
-              看一眼手机锁屏年份：现在已是 <span class="mono">{escape(year)}</span> 年（或 2026 年末）。过去的危险已经结束，身体已经长大，你现在很安全。
+              看一眼手机锁屏上的当前年份与日期：过去的危险已经结束，身体已经长大，你现在很安全。
             </div>
           </div>
 

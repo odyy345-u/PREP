@@ -648,6 +648,7 @@ body {
 .pl-rev-k { font-size: 6.4pt; font-weight: 800; letter-spacing: 0.1em; }
 .pl-rev-v { font-size: 24pt; font-weight: 900; line-height: 1.0; letter-spacing: 0.05em; }
 .pl-date { text-align: right; font-size: 6.8pt; font-weight: 800; line-height: 1.35; }
+.pl-date-slot { background: #FFF; width: 21mm; height: 4.8mm; margin-top: 0.7mm; }
 .pl-mid {
   border: 0.45mm solid #000;
   padding: 1.6mm 2.5mm;
@@ -671,6 +672,8 @@ body {
 }
 .ps-rev { font-size: 14pt; font-weight: 900; letter-spacing: 0.06em; line-height: 1.05; }
 .ps-sub { font-size: 5.8pt; font-weight: 800; letter-spacing: 0.08em; margin-top: 0.5mm; }
+.ps-date-slot { background: #FFF; display: inline-block; width: 16.5mm; height: 3.9mm; vertical-align: -1.0mm; margin-left: 1.0mm; }
+.pm-date-line { display: inline-block; width: 14mm; height: 3.2mm; border-bottom: 0.35mm solid #000; }
 .ps-serial {
   border: 0.45mm solid #000;
   padding: 1.4mm; text-align: center;
@@ -705,6 +708,13 @@ def build_revision_patches_pdf(rev: str, issued: str, count: int, blank: bool, o
     for idx in indices:
         s_lid = f"NO. [   / {count:02d}]" if blank else f"NO. {idx:02d} / {count:02d}"
         s_sp = f"NO.[  /{count:02d}]" if blank else f"NO.{idx:02d}/{count:02d}"
+        lid_issued_html = f"<div>{escape(issued)}</div>" if issued.strip() else '<div class="pl-date-slot"></div>'
+        sp_issued_html = f"ISSUED {escape(issued)}" if issued.strip() else 'ISSUED<span class="ps-date-slot"></span>'
+        mini_issued_html = (
+            f'<span class="mono" style="font-size:5.6pt;font-weight:800;">{escape(issued)}</span>'
+            if issued.strip()
+            else '<span class="pm-date-line"></span>'
+        )
         rows.append(f"""
         <div class="patch-row">
           <!-- 1. 顶盖版本补丁贴 (96×66mm) -->
@@ -717,7 +727,7 @@ def build_revision_patches_pdf(rev: str, issued: str, count: int, blank: bool, o
               </div>
               <div class="pl-date mono">
                 <div>ISSUED</div>
-                <div>{escape(issued)}</div>
+                {lid_issued_html}
               </div>
             </div>
             <div class="pl-mid">
@@ -734,9 +744,9 @@ def build_revision_patches_pdf(rev: str, issued: str, count: int, blank: bool, o
           <div class="p-right-col">
             <div class="cut p-spine">
               <div class="crop tl"></div><div class="crop tr"></div><div class="crop bl"></div><div class="crop br"></div>
-              <div class="ps-blk mono" style="display:flex;justify-content:space-between;align-items:baseline;padding:1.8mm 2.8mm;">
+              <div class="ps-blk mono" style="display:flex;justify-content:space-between;align-items:center;padding:1.8mm 2.8mm;">
                 <span class="ps-rev">{escape(rev)}</span>
-                <span class="ps-sub">ISSUED {escape(issued)}</span>
+                <span class="ps-sub" style="margin-top:0;">{sp_issued_html}</span>
               </div>
               <div class="ps-serial mono">{escape(s_lid)}</div>
               <div class="ps-ftr mono">BACK SPINE PATCH · 80×42MM</div>
@@ -747,12 +757,13 @@ def build_revision_patches_pdf(rev: str, issued: str, count: int, blank: bool, o
               <span class="pm-tag mono">PREP</span>
               <span class="pm-rev mono">{escape(rev)}</span>
               <span class="pm-num mono">{escape(s_sp)}</span>
-              <span class="mono" style="font-size:5.6pt;font-weight:800;">{escape(issued)}</span>
+              {mini_issued_html}
             </div>
           </div>
         </div>
         """)
 
+    hdr_right = f"{escape(rev)} · {escape(issued)}" if issued.strip() else f"{escape(rev)} · ISSUED DATE BLANK"
     pages = []
     for i in range(0, len(rows), 4):
         chunk = rows[i : i + 4]
@@ -762,7 +773,7 @@ def build_revision_patches_pdf(rev: str, issued: str, count: int, blank: bool, o
         <div class="page">
           <div class="pg-hdr mono">
             <span>PREP // MODULAR REVISION PATCH SHEET (4 SETS/SHEET · 适配永久通版母盒版本槽)</span>
-            <span>{escape(rev)} · {escape(issued)}</span>
+            <span>{hdr_right}</span>
           </div>
           {''.join(chunk)}
         </div>
@@ -782,7 +793,7 @@ def main() -> None:
         description="生成 PREP 36×26×8cm【永久通版母盒（去版本号）】1:1 印前稿与【模块化版本补丁贴】PDF"
     )
     parser.add_argument("--rev", type=str, default="REV 01", help="补丁贴版本号（如 'REV 01' / 'REV 02'）")
-    parser.add_argument("--issued", type=str, default="2026.12", help="补丁贴发行年月（默认 2026.12）")
+    parser.add_argument("--issued", type=str, default="2026.12.24", help="补丁贴版本发行日期（默认 2026.12.24；传空字符串 '' 可改为露底手写白框）")
     parser.add_argument("--count", type=int, default=12, help="补丁贴套数（默认 12 套 = 3 张 A4，4 套/张）")
     parser.add_argument("--blank", action="store_true", help="生成 1 张编号留空手写版补丁贴（4 套）")
     parser.add_argument("--patches-only", action="store_true", help="仅重新生成版本补丁贴（升级版本号时 2 秒出稿，不重跑母盒）")

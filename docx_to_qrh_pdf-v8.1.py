@@ -14,8 +14,8 @@ docx_to_qrh_pdf-v8.1.py
 
 直接通过 uv 零配置运行:
   # 同时生成纯白活页打印版 + 暖米黄电子屏读版
-  uv run docx_to_qrh_pdf-v8.1.py 多意识体危机状态安全协议_待测量_排版完成.docx --mode both --date 2026.12.19
-  uv run docx_to_qrh_pdf-v8.1.py 多意识体危机状态安全协议_精简版_待测量_排版完成.docx --mode both --date 2026.12.19
+  uv run docx_to_qrh_pdf-v8.1.py 多意识体危机状态安全协议_待测量_排版完成.docx --mode both --date 2026.12.24
+  uv run docx_to_qrh_pdf-v8.1.py 多意识体危机状态安全协议_精简版_待测量_排版完成.docx --mode both --date 2026.12.24
 
 v7 全控件升级清单:
   [核心 6 类控件]
@@ -441,7 +441,7 @@ def parse_docx(docx_path: str, strip_step_suffix: bool = False):
 
     body = doc.find("./w:body", NS)
     blocks: List[DocBlock] = []
-    cover_meta = {"edition": "完整版本", "rev": "REV 01", "date": "2026.12.19"}
+    cover_meta = {"edition": "完整版本", "rev": "REV 01", "date": "2026.12.24"}
 
     in_cover = True
     ch_counter = -1
@@ -1340,10 +1340,10 @@ def render_full_html(
 ) -> str:
     is_screen = (mode == "screen")
     rev = rev_override or cover_meta.get("rev", "REV 01")
-    date_str = date_override or cover_meta.get("date", "2026.12.19")
+    date_str = date_override or cover_meta.get("date", "2026.12.24")
     m_d = re.search(r"(\d{1,2})\.(\d{1,2})$", date_str)
     months = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"]
-    short_date = f"{months[int(m_d.group(1))-1]} {int(m_d.group(2)):02d}" if m_d else "DEC 19"
+    short_date = f"{months[int(m_d.group(1))-1]} {int(m_d.group(2)):02d}" if m_d else "DEC 24"
 
     edition = cover_meta.get("edition", "完整版本")
     is_streamlined = ("精简" in edition)
@@ -1996,7 +1996,7 @@ def main():
     )
     parser.add_argument("--output-dir", default=".", help="输出目录（默认当前目录）")
     parser.add_argument("--rev", default=None, help="覆盖版本号，例如 'REV 01'")
-    parser.add_argument("--date", default=None, help="覆盖修订日期，例如 '2026.12.19'")
+    parser.add_argument("--date", default=None, help="覆盖修订日期，例如 '2026.12.24'")
     parser.add_argument("--save-html", action="store_true", help="同时保留中间 HTML 文件便于调试")
     parser.add_argument("--disguise", action="store_true", help="启用封面防窥伪装模式（仅显示 PREP // REV 01 或自定义伪装标题）")
     parser.add_argument("--disguise-title", default=None, help="配合 --disguise 使用的自定义封面标题，如 '个人事务手册'")

@@ -1057,7 +1057,7 @@ def build_side_spine_seal_pdf(count: int, blank: bool, out_pdf: Path) -> None:
                         <div class="st-sk">核验人 <span class="mono">/ INSPECTOR</span></div>
                       </div>
                       <div class="st-srow">
-                        <div class="st-sk">封箱日期 <span class="mono">/ DATE: 2026 / &nbsp;&nbsp;&nbsp;&nbsp; / &nbsp;&nbsp;&nbsp;&nbsp;</span></div>
+                        <div class="st-sk">封箱日期 <span class="mono">/ DATE: &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; / &nbsp;&nbsp;&nbsp;&nbsp; / &nbsp;&nbsp;&nbsp;&nbsp;</span></div>
                       </div>
                       <div class="st-srow mono" style="font-size:7.2pt;font-weight:900;">
                         <span>□ 完好 &nbsp; □ 加固</span>

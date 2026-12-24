@@ -22,7 +22,7 @@
 #   --use-libreoffice        可选：让 format_manual-v15.py 调用 LibreOffice 自动测算 .docx 留空补页
 #   --count N                指定套数/连号总数（默认 15）
 #   --rev "REV 01"           指定版本号（默认 "REV 01"，一键升版时非常有用）
-#   --date "2026.12.22"      可选覆盖协议手册封面/页脚修订日期
+#   --date "2026.12.24"      可选覆盖协议手册封面/页脚修订日期
 #   --pvc-year "2027"        附录 C 现实锚定卡（C-04）显示的年份（默认 2027）
 #   --manual-mode MODE       手册导出模式：both（默认，印刷+屏读）| print | screen
 #   --skip-streamlined-docx  保留现有精简版 .docx，不从完整版母版重新派生精简版 .docx

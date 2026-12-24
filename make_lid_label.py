@@ -89,12 +89,13 @@ def build_pdf(
     if not serial_pattern.search(html_with_qr):
         raise ValueError("未在模板中找到 .serial-line 容器，请检查 HTML。")
 
-    # 3. 逐页渲染并合并（共享 FontConfiguration 避免重复扫描系统字库）
-    all_pages = []
-    base_doc = None
-    base_url = str(template_path.resolve().parent)
-    font_config = FontConfiguration()
+    # 3. 提取 <body> 内的单页模板并一次性合并渲染（避免 15 次重复加载大型 TTC 字库）
+    body_m = re.search(r"<body[^>]*>(.*)</body>", html_with_qr, flags=re.DOTALL | re.IGNORECASE)
+    if not body_m:
+        raise ValueError("未在模板中找到 <body> 标签。")
+    sheet_tpl = body_m.group(1).strip()
 
+    sheets_html = []
     for idx in numbers:
         serial_str = serial_format.format(
             prefix=prefix,
@@ -102,30 +103,33 @@ def build_pdf(
             total=total,
             pad=pad,
         )
-        page_html = serial_pattern.sub(
-            lambda m: f"{m.group(1)}{serial_str}{m.group(2)}",
-            html_with_qr,
-            count=1,
-        )
-
-        doc = HTML(string=page_html, base_url=base_url).render(font_config=font_config)
-        if len(doc.pages) != 1:
-            print(
-                f"[警告] {serial_str} 渲染出了 {len(doc.pages)} 页（预期 1 页），"
-                "请检查字体或宽度是否溢出。"
+        sheets_html.append(
+            serial_pattern.sub(
+                lambda m, s=serial_str: f"{m.group(1)}{s}{m.group(2)}",
+                sheet_tpl,
+                count=1,
             )
+        )
+        print(f"已准备: {serial_str}")
 
-        if base_doc is None:
-            base_doc = doc
-        all_pages.extend(doc.pages)
-        print(f"已渲染: {serial_str}")
+    extra_css = (
+        "<style>"
+        "body { height: auto !important; } "
+        ".sheet { page-break-after: always; break-after: page; } "
+        ".sheet:last-child { page-break-after: auto; break-after: auto; }"
+        "</style>"
+    )
+    combined_html = html_with_qr[: body_m.start(1)] + "\n".join(sheets_html) + html_with_qr[body_m.end(1) :]
+    combined_html = combined_html.replace("</head>", f"{extra_css}\n</head>", 1)
 
-    if base_doc is None:
-        raise RuntimeError("未生成任何页面，请检查编号参数。")
+    base_url = str(template_path.resolve().parent)
+    doc = HTML(string=combined_html, base_url=base_url).render()
+    if len(doc.pages) != len(numbers):
+        raise RuntimeError(f"[警告] 预期渲染 {len(numbers)} 页，实际生成 {len(doc.pages)} 页，请检查模板高度。")
 
     output_path.parent.mkdir(parents=True, exist_ok=True)
-    base_doc.copy(all_pages).write_pdf(output_path)
-    print(f"\n完成！共输出 {len(all_pages)} 页 -> {output_path.resolve()}")
+    doc.write_pdf(output_path)
+    print(f"\n完成！共输出 {len(doc.pages)} 页 -> {output_path.resolve()}")
 
 
 def print_pdf(pdf_path: Path, printer: str, copies: int = 1) -> None:

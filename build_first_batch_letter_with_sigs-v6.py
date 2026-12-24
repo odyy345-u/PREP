@@ -33,7 +33,7 @@ DEFAULT_DOC_ID = "PREP-REV01-LTR"
 DEFAULT_MEMBERS = "odyy345,SUNDEC,龙井茶,RS-485"
 DEFAULT_SIG_HEIGHTS = "10.5,13.8,17.8"
 DEFAULT_SIG_OFFSETS = "0,0,-6.5"
-DEFAULT_DATE = "2026 年 12 月 20 日"
+DEFAULT_DATE = ""
 DEFAULT_LOCATION = "中国·哈尔滨"
 
 
@@ -461,6 +461,22 @@ body {
   font-weight: 700;
 }
 
+.date-blank-y,
+.date-blank-md {
+  display: inline-block;
+  border-bottom: 0.7pt solid #4D4D4D;
+  height: 3.1mm;
+  vertical-align: -0.3mm;
+}
+
+.date-blank-y {
+  width: 12.0mm;
+}
+
+.date-blank-md {
+  width: 6.5mm;
+}
+
 .team-label {
   font-size: 8.6pt;
   font-weight: 700;
@@ -741,7 +757,7 @@ def render_page(
       <div class="sign-section">
         <div class="sign-header">
           <span class="sign-from">PREP 维护者与编写组</span>
-          <span class="sign-meta">{loc_html}{escape(date_label)} · 第一批实体版（{escape(rev)}）</span>
+          <span class="sign-meta">{loc_html}{escape(date_label) if date_label.strip() else '<span class="date-blank-y"></span> 年 <span class="date-blank-md"></span> 月 <span class="date-blank-md"></span> 日'} · 第一批实体版（{escape(rev)}）</span>
         </div>
 
         <div class="team-label">
@@ -929,7 +945,7 @@ def main() -> None:
     parser.add_argument("--doc-id", type=str, default=DEFAULT_DOC_ID, help="文档编号（默认 PREP-REV01-LTR）")
     parser.add_argument("--rev", type=str, default="REV 01", help="修订版本（默认 REV 01）")
     parser.add_argument("--location", type=str, default=DEFAULT_LOCATION, help="落款地点（默认 中国·哈尔滨）")
-    parser.add_argument("--date", type=str, default=DEFAULT_DATE, help="落款日期（默认 2026 年 12 月 20 日）")
+    parser.add_argument("--date", type=str, default=DEFAULT_DATE, help="落款日期（默认留空供手写，亦可传如 '2027 年 3 月 15 日'）")
     parser.add_argument("--url", type=str, default=DEFAULT_URL, help="二维码与数字仓库链接")
     parser.add_argument("-o", "--output", type=Path, default=Path("dist/02_盒内卡纸与信函_白卡及A6硬卡/prep_first_batch_letter_signed_v6_a4.pdf"), help="输出 PDF 路径")
     args = parser.parse_args()

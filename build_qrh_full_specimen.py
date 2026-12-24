@@ -565,7 +565,7 @@ def running_header_html(is_screen: bool, ch_code: str, ch_title: str, sec_code: 
 
 def render_specimen_html(mode: str, rev: str, date_str: str, include_tab_calibration: bool = False) -> str:
     is_screen = (mode == "screen")
-    short_date = "DEC 19"
+    short_date = "DEC 24"
     edition_tag = "ELECTRONIC SCREEN SPECIMEN // 暖米黄屏读测试集" if is_screen else "DUPLEX PRINT SPECIMEN // 纯白活页印刷测试集"
     css = build_css(mode, rev)
 
@@ -1005,7 +1005,7 @@ def render_specimen_html(mode: str, rev: str, date_str: str, include_tab_calibra
     </div>
     <div class="type-row">
       <div class="type-meta">MONO 9PT / 7PT</div>
-      <div class="type-sample" style="font-family:var(--font-mono); font-size:9pt; font-weight:700;">01.004 · REV 01 · DEC 19 · PSCSP &nbsp;<span style="font-size:7pt; font-weight:400; color:#555;">INTENTIONALLY LEFT BLANK</span></div>
+      <div class="type-sample" style="font-family:var(--font-mono); font-size:9pt; font-weight:700;">01.004 · REV 01 · DEC 24 · PSCSP &nbsp;<span style="font-size:7pt; font-weight:400; color:#555;">INTENTIONALLY LEFT BLANK</span></div>
     </div>
   </div>
 
@@ -1015,7 +1015,7 @@ def render_specimen_html(mode: str, rev: str, date_str: str, include_tab_calibra
   </div>
   <p class="body-para">【左对齐常规段落】愿这些由清醒时的我们提前写下的文字，能够穿过记忆的隔阂，稳稳接住此刻的你，陪你平安渡过眼前这一关。</p>
   <p class="body-para align-right"><strong>编者 @odyy345</strong></p>
-  <p class="body-para align-right">2026 年 12 月</p>
+  <p class="body-para align-right">2026 年 12 月 24 日</p>
   <p class="body-para align-center" style="margin-top:4mm; font-family:var(--font-mono); font-size:8.5pt;">https://openlist.odyy345.com/</p>
   <p class="body-para align-center">（协议结束）</p>
 </div>
@@ -1048,7 +1048,7 @@ def main():
     )
     parser.add_argument("--output-dir", default=".", help="输出目录（默认当前目录）")
     parser.add_argument("--rev", default="REV 01", help="版本号，默认 'REV 01'")
-    parser.add_argument("--date", default="2026.12.19", help="日期，默认 '2026.12.19'")
+    parser.add_argument("--date", default="2026.12.24", help="日期，默认 '2026.12.24'")
     parser.add_argument(
         "--include-tab-calibration",
         action="store_true",

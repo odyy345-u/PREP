@@ -519,7 +519,7 @@ def build_pdf(count: int, batch: str, blank: bool, output: Path) -> None:
 def main() -> None:
     parser = argparse.ArgumentParser(description="生成 A4 横版双拼 A5 装箱清单与装订提示卡 PDF")
     parser.add_argument("--count", type=int, default=10, help="总卡片数量（默认 10，即 5 张 A4）")
-    parser.add_argument("--batch", type=str, default="2026.12", help="批次号（默认 2026.12）")
+    parser.add_argument("--batch", type=str, default="2026.12.24", help="版本批次日期（默认 2026.12.24）")
     parser.add_argument("--blank", action="store_true", help="编号留空手写（仅生成 1 张双拼 A4）")
     parser.add_argument("-o", "--output", type=Path, default=Path("prep_packing_card_a4_2up.pdf"), help="输出 PDF 路径")
     args = parser.parse_args()

@@ -708,8 +708,8 @@ def render_kit_set(
           <div class="s01-col-l">
             <div class="s01-k mono">EDITION &amp; VOLUME CHECK // 印次版本与页数核检</div>
             <div class="s01-editions">
-              <span><span class="chk-inline"></span>完整版 FULL（190P / 95张）</span>
-              <span><span class="chk-inline"></span>精简版 STREAMLINED（148P / 74张）</span>
+              <span><span class="chk-inline"></span>完整版 FULL（182P / 91张）</span>
+              <span><span class="chk-inline"></span>精简版 STREAMLINED（146P / 73张）</span>
             </div>
             <div class="s01-subspec mono">
               <span>80G CREAM DOWLING · 210×297MM · 30-HOLE PUNCHED</span>
@@ -719,7 +719,7 @@ def render_kit_set(
           <div class="s01-col-r mono">
             <div class="s01-qc-row">
               <span>QC: __________</span>
-              <span>DATE: 2026/___/___</span>
+              <span>DATE: ____/__/__</span>
             </div>
             <div class="s01-bc-wrap">
               {bc_svg}
