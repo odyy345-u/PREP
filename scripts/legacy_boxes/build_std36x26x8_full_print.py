@@ -695,7 +695,7 @@ def main() -> None:
     parser.add_argument(
         "--out-dir",
         type=Path,
-        default=Path("dist/04_双本盒_公版36x26x8cm免开模方案/B_纸箱厂公版1比1直印原稿"),
+        default=Path("dist/04_历史与备选包装方案/B_双本盒_公版36x26x8cm免开模方案/B_纸箱厂公版1比1直印原稿"),
         help="输出目录",
     )
     args = parser.parse_args()

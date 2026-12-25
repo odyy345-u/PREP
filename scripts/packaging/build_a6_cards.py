@@ -1057,19 +1057,19 @@ def main() -> None:
     parser.add_argument(
         "--out-card1",
         type=Path,
-        default=Path("dist/02_盒内卡纸与信函_白卡及A6硬卡/prep_a6_01_assembly_anchor_duplex.pdf"),
+        default=Path("dist/03_定制双本档案箱量产总包_360x257x85_5层E瓦/03_自家打印_盒内白卡与A6硬卡/prep_a6_01_assembly_anchor_duplex.pdf"),
         help="A6-01 输出路径",
     )
     parser.add_argument(
         "--out-card2",
         type=Path,
-        default=Path("dist/02_盒内卡纸与信函_白卡及A6硬卡/prep_a6_02_tactical_wallet_duplex.pdf"),
+        default=Path("dist/03_定制双本档案箱量产总包_360x257x85_5层E瓦/03_自家打印_盒内白卡与A6硬卡/prep_a6_02_tactical_wallet_duplex.pdf"),
         help="A6-02 批量双面输出路径（与 count 相同张数，便于直接走 mp2014-duplex.sh）",
     )
     parser.add_argument(
         "--out-card2-single",
         type=Path,
-        default=Path("dist/02_盒内卡纸与信函_白卡及A6硬卡/prep_a6_02_tactical_wallet_single.pdf"),
+        default=Path("dist/03_定制双本档案箱量产总包_360x257x85_5层E瓦/03_自家打印_盒内白卡与A6硬卡/prep_a6_02_tactical_wallet_single.pdf"),
         help="A6-02 单张母版输出路径（仅 2 页，便于 lp -n 多份打印）",
     )
     args = parser.parse_args()

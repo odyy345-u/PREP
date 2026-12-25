@@ -19,11 +19,27 @@ from weasyprint import HTML
 
 
 def resolve_default_front_dir() -> Path:
-    for name in ("appendix_c_cards_svg-v2.3", "appendix_c_cards_svg-v2.2", "appendix_c_cards_svg"):
-        p = Path(name)
+    repo_root = Path(__file__).resolve().parents[2]
+    for p in (
+        repo_root / "assets/appendix_c/fronts_svg",
+        Path("assets/appendix_c/fronts_svg"),
+        Path("appendix_c_cards_svg-v2.3"),
+    ):
         if p.is_dir():
             return p
-    return Path("appendix_c_cards_svg-v2.3")
+    return repo_root / "assets/appendix_c/fronts_svg"
+
+
+def resolve_default_back_dir() -> Path:
+    repo_root = Path(__file__).resolve().parents[2]
+    for p in (
+        repo_root / "assets/appendix_c/backs_svg",
+        Path("assets/appendix_c/backs_svg"),
+        Path("appendix_c_backs"),
+    ):
+        if p.is_dir():
+            return p
+    return repo_root / "assets/appendix_c/backs_svg"
 
 
 def cell_html(svg_path: Path | None) -> str:
@@ -43,9 +59,9 @@ def cell_html(svg_path: Path | None) -> str:
 def main() -> None:
     parser = argparse.ArgumentParser(description="生成附录 C 图卡 A4 四拼双面打印 HTML 与矢量 PDF")
     parser.add_argument("--front-dir", type=Path, default=resolve_default_front_dir(), help="正面 SVG 目录")
-    parser.add_argument("--back-dir", type=Path, default=Path("appendix_c_backs"), help="背面 SVG 目录")
-    parser.add_argument("--out-html", type=Path, default=Path("appendix_c_4up_a4_duplex.html"), help="输出拼版 HTML 路径")
-    parser.add_argument("-o", "--out-pdf", type=Path, default=Path("appendix_c_4up_a4_duplex.pdf"), help="输出双面打印 PDF 路径")
+    parser.add_argument("--back-dir", type=Path, default=resolve_default_back_dir(), help="背面 SVG 目录")
+    parser.add_argument("--out-html", type=Path, default=Path("dist/02_附录C_PVC防水引导卡_100x140mm/appendix_c_4up_a4_duplex.html"), help="输出拼版 HTML 路径")
+    parser.add_argument("-o", "--out-pdf", type=Path, default=Path("dist/02_附录C_PVC防水引导卡_100x140mm/appendix_c_4up_a4_duplex.pdf"), help="输出双面打印 PDF 路径")
     args = parser.parse_args()
 
     fronts = sorted(args.front_dir.glob("C-*.svg"))

@@ -56,3 +56,6 @@ Desktop.ini
 *.log
 .idea/
 .vscode/
+
+# 主工作区历史迭代归档（仅保留于本地归档，不纳入版本发布）
+/_archive/

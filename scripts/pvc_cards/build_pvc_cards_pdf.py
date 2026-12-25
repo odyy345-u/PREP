@@ -338,15 +338,16 @@ def make_back_svg(outliner: TextOutliner, cid: str, title: str,
 
 # ======================== 读取正面 SVG ========================
 def resolve_default_input() -> str:
+    repo_root = Path(__file__).resolve().parents[2]
     for candidate in (
+        str(repo_root / "assets/appendix_c/fronts_svg"),
+        "assets/appendix_c/fronts_svg",
         "appendix_c_cards_svg-v2.3",
         "appendix_c_cards_svg-v2.3.zip",
-        "appendix_c_cards_svg-v2.2",
-        "appendix_c_cards_svg-v2.2.zip",
     ):
         if os.path.exists(candidate):
             return candidate
-    return "appendix_c_cards_svg-v2.3"
+    return str(repo_root / "assets/appendix_c/fronts_svg")
 
 
 def load_front_svgs(source: Path) -> dict[str, str]:
@@ -582,8 +583,8 @@ def main():
     parser = argparse.ArgumentParser(description="生成带 Adobe InDesign 印前标记的 104×144mm PVC 卡 PDF")
     parser.add_argument("-i", "--input", default=resolve_default_input(),
                         help="正面 SVG 压缩包或目录（默认自动检测 v2.3.zip / v2.2.zip）")
-    parser.add_argument("-o", "--output", default="appendix_c_pvc_104x144_indesign.pdf",
-                        help="输出 PDF 路径（默认：appendix_c_pvc_104x144_indesign.pdf）")
+    parser.add_argument("-o", "--output", default="dist/02_附录C_PVC防水引导卡_100x140mm/appendix_c_pvc_104x144_indesign.pdf",
+                        help="输出 PDF 路径")
     parser.add_argument("--year", default="2027",
                         help="C-04 卡片显示的当前年份（默认：2027）")
     parser.add_argument("--split", action="store_true",

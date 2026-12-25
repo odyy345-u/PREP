@@ -783,7 +783,7 @@ def main() -> None:
     parser.add_argument("--inspector", type=str, default="", help="核验人（默认留白方便手写，也可传入如 @odyy345）")
     parser.add_argument("--seal-date", type=str, default="", help="封箱日期（默认留白   /   /   方便手写）")
     parser.add_argument("--url", type=str, default=DEFAULT_URL, help="二维码与数字仓库链接")
-    parser.add_argument("-o", "--output", type=Path, default=Path("dist/03_单本盒不干胶套件_34x26x6cm/prep_seal_labels_vertical_v2_a4.pdf"), help="输出 PDF 文件路径")
+    parser.add_argument("-o", "--output", type=Path, default=Path("dist/04_历史与备选包装方案/A_单本盒不干胶套件_34x26x6cm/prep_seal_labels_vertical_v2_a4.pdf"), help="输出 PDF 文件路径")
     args = parser.parse_args()
 
     build_pdf(

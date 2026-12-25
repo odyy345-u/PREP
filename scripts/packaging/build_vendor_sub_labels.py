@@ -10,34 +10,37 @@
 
 """
 PREP (Plural Response & Emergency Protocol)
-【06 商家定制 5 层 EE 瓦双本盒配套】A4 浅色牛皮不干胶子件与双卷活页夹书脊联拼贴生成器
+【06 商家定制 5 层 EE 瓦双本盒配套】A4 浅色牛皮不干胶子件与独立裁切双卷书脊联拼贴生成器
 严格延续 360×257×85mm 母盒的「瑞士国际网格 × 航空 QRH 工业风」视觉体系：
 - 页面：A4 竖版（210 × 297 mm），纯黑 K100 矢量油墨 + 透明底色（专为浅色牛皮不干胶设计）
-- 拼版：每张 A4 联拼 2 套完整子件贴纸（15 套仅需 8 张 A4）
-- 每套（194 × 137.5 mm）包含：
-  1. SUB-01 活页印刷品防潮包 · 封口核验签（194 × 42.0 mm）：黑底反白标题栏 + 45°斜纹刻度尺 + 版本勾选 + QC手写签核 + Code39条码 + 分3叠装订防撕裂警示
-  2. SUB-02 附录 C 实体塑料图形引导卡标签（106 × 42.0 mm）：黑底标题栏 + 靶标徽章 + 45°斜纹 + 13张100×140mm防水PVC参数与零长句兜底说明
-  3. SUB-04 精密活页纸品防压防潮通用角标（84 × 42.0 mm）：无敏感词工业风，可用于快递外箱或内衬袋
-  4. SUB-03A & SUB-03B 双卷活页夹可选书脊贴 × 2（外载具卡 194 × 50.0 mm，内含 2 枚 186.0 × 20.0 mm 独立实线裁切书脊贴）：
-     - 严格适配外壳 240×320mm、脊背 26mm 的 30 孔活页夹（20.0mm 贴宽在 26mm 脊背两侧各留 3.0mm 防起翘安全余量）
-     - VOL.01 与 VOL.02 成对设计，脱敏工业风（与母盒 FACE 02 书脊面 1:1 呼应），连底纸整块剪下随盒附赠
+- 拼版：每张 A4 联拼 2 套完整盒内功能子件贴纸（15 套仅需 8 张 A4）
+- 每半页（194 × 138.0 mm）包含：
+  1. SUB-01 活页印刷品防潮包 · 封口核验签（194 × 41.5 mm）：黑底反白标题栏 + 45°斜纹刻度尺 + 版本勾选（184P/144P）+ QC签核 + Code39条码 + 分3叠装订防撕裂警示
+  2. SUB-02 附录 C 实体塑料图形引导卡标签（106 × 41.0 mm）：黑底标题栏 + 靶标徽章 + 45°斜纹 + 13张100×140mm防水PVC参数与零长句兜底说明
+  3. SUB-04 精密活页纸品防压防潮通用角标（84 × 41.0 mm）：无敏感词工业风，可用于快递外箱或内衬袋
+  4. SUB-03A & SUB-03B 双卷活页夹可选书脊贴 × 2（单枚 186.4 × 20.2 mm，两枚各自拥有独立虚线裁切外框与四角 L 型准星，中间留出 3.4mm 独立下刀间距）：
+     - 严格适配外壳 240×320mm、脊背 26mm 的 30 孔活页夹（20mm 贴宽在 26mm 脊背两侧各留 3mm 防起翘安全边）
+     - VOL.01 与 VOL.02 成对设计，连底纸剪下随盒附赠
 
-输出产物至：
-dist/06_双本盒_商家定制刀图_360x257x85_5层E瓦/02_自家打印_A4牛皮不干胶贴纸/prep_sub_labels_kraft_a4_2up.pdf
+（注：随盒附赠的整页周边 / Logo / 日常锚定贴纸包已独立拆分为 `build_merch_stickers.py` -> `prep_merch_stickers_a4.pdf`，便于自由换用哑光白防水不干胶或牛皮纸打印。）
 """
 
 import argparse
+import sys
 from html import escape
 from pathlib import Path
 from weasyprint import HTML
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "legacy_boxes"))
 from build_std36x26x8_full_print import (
-    COL_INK, F_MONO,
-    svg_code39, svg_hazard_stripes, svg_target_emblem,
+    COL_INK,
+    svg_code39,
+    svg_hazard_stripes,
+    svg_target_emblem,
 )
 
 
-def make_hazard_ruler_svg(width_mm: float = 186.4, hazard_h: float = 2.2, with_ruler: bool = True) -> str:
+def make_hazard_ruler_svg(width_mm: float = 186.4, hazard_h: float = 2.0, with_ruler: bool = True) -> str:
     """生成与母盒顶盖同款的 45° 矢量警戒斜纹 + 精密毫米刻度尺。"""
     hz = svg_hazard_stripes(0.0, 0.0, width_mm, hazard_h, stripe_w=1.4, period=3.6)
     border = f'<rect x="0" y="0" width="{width_mm:.2f}" height="{hazard_h:.2f}" fill="none" stroke="{COL_INK}" stroke-width="0.3"/>'
@@ -46,15 +49,15 @@ def make_hazard_ruler_svg(width_mm: float = 186.4, hazard_h: float = 2.2, with_r
             f'<svg xmlns="http://www.w3.org/2000/svg" width="{width_mm:.2f}mm" height="{hazard_h:.2f}mm" '
             f'viewBox="0 0 {width_mm:.2f} {hazard_h:.2f}">{hz}{border}</svg>'
         )
-    ry = hazard_h + 1.0
-    total_h = ry + 1.9
+    ry = hazard_h + 0.9
+    total_h = ry + 1.8
     ticks = [f'<line x1="0" y1="{ry:.2f}" x2="{width_mm:.2f}" y2="{ry:.2f}" stroke="{COL_INK}" stroke-width="0.32"/>']
     steps = int(width_mm // 5)
     for i in range(steps + 1):
         tx = i * 5.0
         if tx > width_mm + 0.01:
             break
-        th = 1.6 if (i % 5 == 0) else 0.85
+        th = 1.5 if (i % 5 == 0) else 0.8
         ticks.append(f'<line x1="{tx:.2f}" y1="{ry:.2f}" x2="{tx:.2f}" y2="{ry + th:.2f}" stroke="{COL_INK}" stroke-width="0.28"/>')
     return (
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{width_mm:.2f}mm" height="{total_h:.2f}mm" '
@@ -81,7 +84,7 @@ def make_barcode_svg(data: str, width_mm: float = 34.0, height_mm: float = 7.2) 
     )
 
 
-def make_spine_vbar_svg(width_mm: float = 3.0, height_mm: float = 18.8) -> str:
+def make_spine_vbar_svg(width_mm: float = 3.1, height_mm: float = 17.6) -> str:
     """书脊贴内部竖向 45° 斜纹装饰带。"""
     hz = svg_hazard_stripes(0.0, 0.0, width_mm, height_mm, stripe_w=1.1, period=2.8)
     return (
@@ -119,7 +122,7 @@ body {
 .page {
   width: 210mm;
   height: 297mm;
-  padding: 7.5mm 8mm;
+  padding: 6.5mm 8mm;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -132,7 +135,7 @@ body {
 
 .kit-set {
   width: 194mm;
-  height: 137.5mm;
+  height: 137.8mm;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -144,27 +147,27 @@ body {
 
 .mid-divider {
   width: 194mm;
-  height: 7.0mm;
+  height: 6.0mm;
   display: flex;
   align-items: center;
-  gap: 2.5mm;
+  gap: 2.4mm;
 }
 
 .mid-divider::before,
 .mid-divider::after {
   content: "";
   flex: 1;
-  border-top: 0.35mm dashed #000000;
+  border-top: 0.38mm dashed #000000;
 }
 
 .mid-divider span {
-  font-size: 6.0pt;
+  font-size: 5.9pt;
   font-weight: 800;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.04em;
   white-space: nowrap;
 }
 
-/* 通用裁切外框 + 四角 L 型准星（与母盒风格一致） */
+/* 通用独立裁切外框 + 四角 L 型准星 */
 .sticker {
   border: 0.25mm dashed #444444;
   position: relative;
@@ -173,34 +176,24 @@ body {
 
 .crop {
   position: absolute;
-  width: 2.4mm;
-  height: 2.4mm;
+  width: 2.2mm;
+  height: 2.2mm;
   border-color: #000000;
   border-style: solid;
   z-index: 5;
 }
-.crop.tl { top: 0; left: 0; border-width: 0.48mm 0 0 0.48mm; }
-.crop.tr { top: 0; right: 0; border-width: 0.48mm 0.48mm 0 0; }
-.crop.bl { bottom: 0; left: 0; border-width: 0 0 0.48mm 0.48mm; }
-.crop.br { bottom: 0; right: 0; border-width: 0 0.48mm 0.48mm 0; }
-
-.badge-prep {
-  background: #000000;
-  color: #FFFFFF;
-  font-weight: 900;
-  letter-spacing: 0.1em;
-  padding: 0.35mm 1.8mm;
-  font-size: 8.2pt;
-  line-height: 1.1;
-}
+.crop.tl { top: 0; left: 0; border-width: 0.46mm 0 0 0.46mm; }
+.crop.tr { top: 0; right: 0; border-width: 0.46mm 0.46mm 0 0; }
+.crop.bl { bottom: 0; left: 0; border-width: 0 0 0.46mm 0.46mm; }
+.crop.br { bottom: 0; right: 0; border-width: 0 0.46mm 0.46mm 0; }
 
 .chk-inline {
   display: inline-block;
-  width: 2.7mm;
-  height: 2.7mm;
+  width: 2.6mm;
+  height: 2.6mm;
   border: 0.42mm solid #000000;
-  vertical-align: -0.4mm;
-  margin-right: 1.1mm;
+  vertical-align: -0.38mm;
+  margin-right: 1.0mm;
 }
 
 .svg-line {
@@ -213,11 +206,11 @@ body {
   height: auto;
 }
 
-/* ==================== 1. SUB-01 活页印刷品防潮包封口核验签 (194 × 42.0 mm) ==================== */
+/* ==================== 1. SUB-01 活页印刷品防潮包封口核验签 (194 × 41.5 mm) ==================== */
 .sub-01 {
   width: 194mm;
-  height: 42.0mm;
-  padding: 2.0mm 3.4mm;
+  height: 41.5mm;
+  padding: 1.9mm 3.4mm;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -226,7 +219,7 @@ body {
 .s01-bar {
   background: #000000;
   color: #FFFFFF;
-  padding: 0.9mm 2.2mm;
+  padding: 0.85mm 2.2mm;
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -263,12 +256,12 @@ body {
 .s01-grid {
   display: flex;
   border: 0.45mm solid #000000;
-  height: 17.6mm;
+  height: 17.4mm;
 }
 
 .s01-col-l {
   flex: 1;
-  padding: 1.3mm 2.4mm;
+  padding: 1.2mm 2.4mm;
   border-right: 0.42mm solid #000000;
   display: flex;
   flex-direction: column;
@@ -293,7 +286,7 @@ body {
   font-size: 6.1pt;
   font-weight: 800;
   border-top: 0.28mm dashed #000000;
-  padding-top: 0.7mm;
+  padding-top: 0.65mm;
   display: flex;
   justify-content: space-between;
   white-space: nowrap;
@@ -301,7 +294,7 @@ body {
 
 .s01-col-r {
   width: 56mm;
-  padding: 1.2mm 2.2mm;
+  padding: 1.1mm 2.2mm;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -313,7 +306,7 @@ body {
   font-size: 6.0pt;
   font-weight: 800;
   border-bottom: 0.32mm solid #000000;
-  padding-bottom: 0.6mm;
+  padding-bottom: 0.55mm;
 }
 
 .s01-bc-wrap {
@@ -328,12 +321,12 @@ body {
   font-weight: 900;
   letter-spacing: 0.06em;
   line-height: 1.1;
-  margin-top: 0.6mm;
+  margin-top: 0.55mm;
 }
 
 .s01-warn {
   border: 0.48mm solid #000000;
-  padding: 0.85mm 2.2mm;
+  padding: 0.8mm 2.2mm;
   font-size: 7.0pt;
   font-weight: 800;
   display: flex;
@@ -342,18 +335,18 @@ body {
   white-space: nowrap;
 }
 
-/* ==================== 2. 中排：SUB-02 (106 × 41.5 mm) + SUB-04 (84 × 41.5 mm) ==================== */
+/* ==================== 2. 中排：SUB-02 (106 × 41.0 mm) + SUB-04 (84 × 41.0 mm) ==================== */
 .row-mid {
   width: 194mm;
-  height: 41.5mm;
+  height: 41.0mm;
   display: flex;
   justify-content: space-between;
 }
 
 .sub-02 {
   width: 106mm;
-  height: 41.5mm;
-  padding: 2.0mm 3.0mm;
+  height: 41.0mm;
+  padding: 1.9mm 3.0mm;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -362,7 +355,7 @@ body {
 .s02-bar {
   background: #000000;
   color: #FFFFFF;
-  padding: 0.75mm 2.0mm;
+  padding: 0.72mm 2.0mm;
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -389,7 +382,7 @@ body {
   font-size: 6.3pt;
   font-weight: 800;
   letter-spacing: 0.02em;
-  margin-top: 0.5mm;
+  margin-top: 0.45mm;
 }
 
 .s02-desc {
@@ -398,12 +391,12 @@ body {
   line-height: 1.32;
   border: 0.35mm solid #000000;
   border-left: 1.2mm solid #000000;
-  padding: 1.0mm 1.8mm;
+  padding: 0.95mm 1.8mm;
 }
 
 .s02-ftr {
   border-top: 0.42mm solid #000000;
-  padding-top: 0.7mm;
+  padding-top: 0.65mm;
   display: flex;
   justify-content: space-between;
   font-size: 5.9pt;
@@ -411,11 +404,11 @@ body {
   white-space: nowrap;
 }
 
-/* SUB-04 精密活页纸品防潮防压角标 (84 × 41.5 mm) */
+/* SUB-04 精密活页纸品防潮防压角标 (84 × 41.0 mm) */
 .sub-04 {
   width: 84mm;
-  height: 41.5mm;
-  padding: 2.0mm 3.0mm;
+  height: 41.0mm;
+  padding: 1.9mm 3.0mm;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -424,7 +417,7 @@ body {
 .s04-bar {
   background: #000000;
   color: #FFFFFF;
-  padding: 0.75mm 1.8mm;
+  padding: 0.72mm 1.8mm;
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -435,7 +428,7 @@ body {
 
 .s04-main {
   border: 0.55mm solid #000000;
-  padding: 1.4mm 1.8mm;
+  padding: 1.35mm 1.8mm;
   text-align: center;
 }
 
@@ -450,9 +443,9 @@ body {
   font-size: 5.7pt;
   font-weight: 800;
   letter-spacing: 0.04em;
-  margin-top: 0.6mm;
+  margin-top: 0.55mm;
   border-top: 0.3mm solid #000000;
-  padding-top: 0.5mm;
+  padding-top: 0.45mm;
 }
 
 .s04-spec-row {
@@ -474,49 +467,79 @@ body {
   padding: 0.2mm 1.3mm;
 }
 
-/* ==================== 3. SUB-03 双卷活页夹可选书脊贴 × 2 (载具卡 194 × 50.0 mm) ==================== */
-/* 每枚书脊贴实线裁切尺寸：186.0 × 20.0 mm（适配 240×320mm 外壳 / 26mm 脊背，两侧各留 3.0mm 防起翘安全边） */
-.sub-03-carrier {
+/* ==================== 3. SUB-03A & SUB-03B 独立分离裁切双书脊贴 (各 186.4 × 20.2 mm) ==================== */
+.spine-zone {
   width: 194mm;
-  height: 50.0mm;
-  padding: 1.6mm 3.8mm 1.8mm 3.8mm;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
+  align-items: center;
 }
 
-.s03-guide {
+.s03-zone-hdr {
+  width: 194mm;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  font-size: 6.0pt;
+  font-size: 5.8pt;
   font-weight: 800;
   line-height: 1.1;
+  margin-bottom: 1.2mm;
+  padding: 0 0.6mm;
   white-space: nowrap;
 }
 
-.spine-diecut {
+.spine-sep-cut {
+  width: 194mm;
+  height: 3.4mm;
+  display: flex;
+  align-items: center;
+  gap: 2.0mm;
+}
+
+.spine-sep-cut::before,
+.spine-sep-cut::after {
+  content: "";
+  flex: 1;
+  border-top: 0.25mm dashed #555555;
+}
+
+.spine-sep-cut span {
+  font-size: 5.2pt;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+}
+
+.spine-sticker {
   width: 186.4mm;
-  height: 20.0mm;
-  border: 0.52mm solid #000000;
+  height: 20.2mm;
+  padding: 0.85mm;
+  display: flex;
+  align-items: stretch;
+}
+
+.spine-inner {
+  width: 100%;
+  height: 100%;
+  border: 0.45mm solid #000000;
   display: flex;
   align-items: stretch;
   overflow: hidden;
 }
 
 .sp-brand {
-  width: 24.5mm;
+  width: 24.0mm;
   background: #000000;
   color: #FFFFFF;
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  gap: 0.7mm;
+  gap: 0.65mm;
 }
 
 .sp-brand-logo {
-  font-size: 11.0pt;
+  font-size: 10.8pt;
   font-weight: 900;
   letter-spacing: 0.14em;
   line-height: 1.0;
@@ -525,15 +548,15 @@ body {
 .sp-brand-vol {
   background: #FFFFFF;
   color: #000000;
-  font-size: 5.8pt;
+  font-size: 5.7pt;
   font-weight: 900;
   letter-spacing: 0.08em;
-  padding: 0.15mm 1.8mm;
+  padding: 0.12mm 1.7mm;
   line-height: 1.15;
 }
 
 .sp-vbar {
-  width: 3.2mm;
+  width: 3.1mm;
   line-height: 0;
   display: flex;
   align-items: center;
@@ -541,7 +564,7 @@ body {
 
 .sp-main {
   flex: 1;
-  padding: 1.3mm 2.8mm;
+  padding: 1.1mm 2.6mm;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -552,19 +575,19 @@ body {
   display: flex;
   justify-content: space-between;
   align-items: baseline;
-  border-bottom: 0.32mm solid #000000;
-  padding-bottom: 0.6mm;
+  border-bottom: 0.3mm solid #000000;
+  padding-bottom: 0.45mm;
 }
 
 .sp-title {
-  font-size: 8.4pt;
+  font-size: 8.2pt;
   font-weight: 900;
   letter-spacing: 0.04em;
   white-space: nowrap;
 }
 
 .sp-tag {
-  font-size: 6.0pt;
+  font-size: 5.9pt;
   font-weight: 800;
   letter-spacing: 0.03em;
   white-space: nowrap;
@@ -578,20 +601,20 @@ body {
 }
 
 .sp-cn {
-  font-size: 7.2pt;
+  font-size: 7.0pt;
   font-weight: 800;
   letter-spacing: 0.02em;
 }
 
 .sp-spec {
-  font-size: 5.7pt;
+  font-size: 5.6pt;
   font-weight: 800;
   letter-spacing: 0.02em;
 }
 
 .sp-slot {
-  width: 34.5mm;
-  padding: 1.3mm 2.2mm;
+  width: 34.0mm;
+  padding: 1.1mm 2.0mm;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -601,55 +624,65 @@ body {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  font-size: 6.2pt;
+  font-size: 6.0pt;
   font-weight: 900;
-  border-bottom: 0.32mm dashed #000000;
-  padding-bottom: 0.6mm;
+  border-bottom: 0.3mm dashed #000000;
+  padding-bottom: 0.45mm;
 }
 
 .sp-slot-bot {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  font-size: 6.8pt;
+  font-size: 6.6pt;
   font-weight: 900;
 }
 
 .sp-quota-box {
   border: 0.42mm solid #000000;
-  padding: 0.15mm 1.4mm;
-  font-size: 6.6pt;
+  padding: 0.1mm 1.3mm;
+  font-size: 6.4pt;
   font-weight: 900;
 }
 """
 
 
+def render_crops() -> str:
+    return (
+        '<div class="crop tl"></div><div class="crop tr"></div>'
+        '<div class="crop bl"></div><div class="crop br"></div>'
+    )
+
+
 def render_spine_sticker(vol_code: str, vol_en: str, vol_cn: str, vol_note: str, serial_str: str, vbar_svg: str) -> str:
     return f"""
-        <div class="spine-diecut">
-          <div class="sp-brand mono">
-            <span class="sp-brand-logo">PREP</span>
-            <span class="sp-brand-vol">{escape(vol_code)}</span>
-          </div>
-          <div class="sp-vbar">{vbar_svg}</div>
-          <div class="sp-main">
-            <div class="sp-main-top">
-              <span class="sp-title mono">REFERENCE ARCHIVE // {escape(vol_en)}</span>
-              <span class="sp-tag mono">240×320MM · 26MM SPINE</span>
+        <div class="sticker spine-sticker">
+          {render_crops()}
+          <div class="spine-inner">
+            <div class="sp-brand mono">
+              <span class="sp-brand-logo">PREP</span>
+              <span class="sp-brand-vol">{escape(vol_code)}</span>
             </div>
-            <div class="sp-main-bot">
-              <span class="sp-cn">{escape(vol_cn)}</span>
-              <span class="sp-spec mono">{escape(vol_note)} · 30-RING A4</span>
+            <div class="sp-vbar">{vbar_svg}</div>
+            <div class="sp-main">
+              <div class="sp-main-top">
+                <span class="sp-title mono">REFERENCE ARCHIVE // {escape(vol_en)}</span>
+                <span class="sp-tag mono">240×320MM · 26MM SPINE</span>
+              </div>
+              <div class="sp-main-bot">
+                <span class="sp-cn">{escape(vol_cn)}</span>
+                <span class="sp-spec mono">{escape(vol_note)} · 30-RING A4</span>
+              </div>
             </div>
-          </div>
-          <div class="sp-slot mono">
-            <div class="sp-slot-top">
-              <span>REV 01</span>
-              <span>CC BY-NC-SA</span>
-            </div>
-            <div class="sp-slot-bot">
-              <span>UNIT</span>
-              <span class="sp-quota-box">{escape(serial_str)}</span>
+            <div class="sp-slot mono">
+              <div class="sp-slot-top">
+                <span>REV 01</span>
+                <span>CC BY-NC-SA</span>
+              </div>
+              <div class="sp-slot-bot">
+                <span>UNIT</span>
+                <span class="sp-quota-box">{escape(serial_str)}</span>
+              </div>
             </div>
           </div>
         </div>
@@ -666,7 +699,8 @@ def render_kit_set(
     vbar_svg: str,
 ) -> str:
     bc_code = f"PREP-L-{idx:02d}" if idx > 0 else "PREP-LEAF"
-    bc_svg = make_barcode_svg(bc_code, width_mm=44.0, height_mm=6.2)
+    bc_svg = make_barcode_svg(bc_code, width_mm=44.0, height_mm=6.1)
+    crops = render_crops()
 
     spine_1 = render_spine_sticker(
         vol_code="VOL.01",
@@ -687,11 +721,9 @@ def render_kit_set(
 
     return f"""
     <div class="kit-set">
-      <!-- 1. SUB-01 活页印刷品防潮包封口核验签 (194 × 42.0 mm) -->
+      <!-- 1. SUB-01 活页印刷品防潮包封口核验签 (194 × 41.5 mm) -->
       <div class="sticker sub-01">
-        <div class="crop tl"></div><div class="crop tr"></div>
-        <div class="crop bl"></div><div class="crop br"></div>
-
+        {crops}
         <div class="s01-bar mono">
           <div class="s01-bar-l">
             <span>01 // PREP · 活页内页独立防潮包封口核验签</span>
@@ -708,8 +740,8 @@ def render_kit_set(
           <div class="s01-col-l">
             <div class="s01-k mono">EDITION &amp; VOLUME CHECK // 印次版本与页数核检</div>
             <div class="s01-editions">
-              <span><span class="chk-inline"></span>完整版 FULL（182P / 91张）</span>
-              <span><span class="chk-inline"></span>精简版 STREAMLINED（146P / 73张）</span>
+              <span><span class="chk-inline"></span>完整版 FULL（184P / 92张）</span>
+              <span><span class="chk-inline"></span>精简版 STREAMLINED（144P / 72张）</span>
             </div>
             <div class="s01-subspec mono">
               <span>80G CREAM DOWLING · 210×297MM · 30-HOLE PUNCHED</span>
@@ -734,12 +766,10 @@ def render_kit_set(
         </div>
       </div>
 
-      <!-- 2. 中排：SUB-02 附录 C 图卡标签 (106 × 41.5 mm) + SUB-04 通用防压防潮角标 (84 × 41.5 mm) -->
+      <!-- 2. 中排：SUB-02 附录 C 图卡标签 (106 × 41.0 mm) + SUB-04 通用防压防潮角标 (84 × 41.0 mm) -->
       <div class="row-mid">
         <div class="sticker sub-02">
-          <div class="crop tl"></div><div class="crop tr"></div>
-          <div class="crop bl"></div><div class="crop br"></div>
-
+          {crops}
           <div class="s02-bar mono">
             <span>02 // PREP · ITEM-02 PVC DECK</span>
             <span>15MM EPE TRAY</span>
@@ -766,9 +796,7 @@ def render_kit_set(
         </div>
 
         <div class="sticker sub-04">
-          <div class="crop tl"></div><div class="crop tr"></div>
-          <div class="crop bl"></div><div class="crop br"></div>
-
+          {crops}
           <div class="s04-bar mono">
             <span>03 // HANDLING SPEC</span>
             <span>DOC-KIT · 5-PLY EE</span>
@@ -794,17 +822,14 @@ def render_kit_set(
         </div>
       </div>
 
-      <!-- 3. SUB-03A & SUB-03B 双卷活页夹可选书脊贴 × 2 (载具卡 194 × 50.0 mm，贴纸净尺寸 186 × 20.0 mm) -->
-      <div class="sticker sub-03-carrier">
-        <div class="crop tl"></div><div class="crop tr"></div>
-        <div class="crop bl"></div><div class="crop br"></div>
-
-        <div class="s03-guide">
-          <span>✂ 随盒附赠【可选活页夹书脊贴 × 2】适配 240×320mm · 脊背 26mm（连底纸剪下入盒，切勿预贴！）</span>
+      <!-- 3. SUB-03A & SUB-03B 独立分离裁切双书脊贴 × 2 (各 186.4 × 20.2 mm) -->
+      <div class="spine-zone">
+        <div class="s03-zone-hdr">
+          <span>▼ 04 // 随盒附赠【可选活页夹书脊贴 × 2】适配 240×320mm · 脊背 26mm（两枚各自独立裁切线，连底纸剪下入盒）</span>
           <span class="mono">隐私提示：与不知情者同住可不粘贴</span>
         </div>
-
         {spine_1}
+        <div class="spine-sep-cut mono"><span>✂ SPINE SEPARATION CUT // 两枚书脊贴独立裁切分界线 ✂</span></div>
         {spine_2}
       </div>
     </div>
@@ -813,7 +838,7 @@ def render_kit_set(
 
 def main() -> None:
     parser = argparse.ArgumentParser(
-        description="生成 PREP 06 双本盒配套 A4 浅色牛皮不干胶子件与双卷活页夹书脊贴（每页 2 套，每套含 2 枚 20×186mm 书脊贴）"
+        description="生成 PREP 06 双本盒配套 A4 浅色牛皮不干胶子件与独立裁切双卷书脊贴（每页 2 套 = 8 页 A4）"
     )
     parser.add_argument("--count", type=int, default=15, help="套组总数（默认 15 套，共 8 页 A4）")
     parser.add_argument("--blank", action="store_true", help="仅生成 1 页编号留空通用版（含 2 套）")
@@ -821,16 +846,16 @@ def main() -> None:
         "-o",
         "--output",
         type=Path,
-        default=Path("dist/06_双本盒_商家定制刀图_360x257x85_5层E瓦/02_自家打印_A4牛皮不干胶贴纸/prep_sub_labels_kraft_a4_2up.pdf"),
+        default=Path("dist/03_定制双本档案箱量产总包_360x257x85_5层E瓦/02_自家打印_不干胶贴纸与周边贴/prep_sub_labels_kraft_a4_2up.pdf"),
         help="输出 PDF 路径",
     )
     args = parser.parse_args()
 
     hz_ruler_wide = make_hazard_ruler_svg(width_mm=187.2, hazard_h=2.0, with_ruler=True)
-    hz_s02 = make_hazard_ruler_svg(width_mm=100.0, hazard_h=1.9, with_ruler=False)
-    hz_s04 = make_hazard_ruler_svg(width_mm=78.0, hazard_h=1.9, with_ruler=False)
+    hz_s02 = make_hazard_ruler_svg(width_mm=100.0, hazard_h=1.85, with_ruler=False)
+    hz_s04 = make_hazard_ruler_svg(width_mm=78.0, hazard_h=1.85, with_ruler=False)
     target_svg = make_inline_target_svg(size_mm=9.2)
-    vbar_svg = make_spine_vbar_svg(width_mm=3.2, height_mm=19.2)
+    vbar_svg = make_spine_vbar_svg(width_mm=3.1, height_mm=17.6)
 
     sets: list[str] = []
     if args.blank:
@@ -849,7 +874,7 @@ def main() -> None:
             f"""
             <div class="page">
               {top}
-              <div class="mid-divider mono"><span>✂ SHEET CENTER CUT LINE // 沿此虚线横向一分为二（每半页对应 1 盒全套子签 + 2 枚 26mm 活页夹书脊贴） ✂</span></div>
+              <div class="mid-divider mono"><span>✂ SHEET CENTER CUT LINE // 沿此虚线横向一分为二（每半页对应 1 盒全套子签 + 2 枚独立裁切 26mm 活页夹书脊贴） ✂</span></div>
               {bot}
             </div>
             """

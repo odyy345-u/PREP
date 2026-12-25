@@ -364,7 +364,7 @@ def main() -> None:
         "-o",
         "--output",
         type=Path,
-        default=Path("dist/06_双本盒_商家定制刀图_360x257x85_5层E瓦/02_自家打印_A4牛皮不干胶贴纸/prep_vendor_cwrap_seal_55_85_60_a4_3up.pdf"),
+        default=Path("dist/03_定制双本档案箱量产总包_360x257x85_5层E瓦/02_自家打印_不干胶贴纸与周边贴/prep_vendor_cwrap_seal_55_85_60_a4_3up.pdf"),
         help="输出 PDF 路径",
     )
     args = parser.parse_args()

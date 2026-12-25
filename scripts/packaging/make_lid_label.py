@@ -152,14 +152,14 @@ def main() -> None:
     parser.add_argument(
         "-t", "--template",
         type=Path,
-        default=Path("lid_label.html"),
-        help="HTML 模板路径（默认: lid_label.html）",
+        default=Path(__file__).resolve().parents[2] / "assets/packaging/lid_label.html",
+        help="HTML 模板路径（默认: assets/packaging/lid_label.html）",
     )
     parser.add_argument(
         "-o", "--output",
         type=Path,
-        default=Path("dist/03_单本盒不干胶套件_34x26x6cm/prep_lid_labels_a4.pdf"),
-        help="输出 PDF 路径（默认: dist/03_单本盒不干胶套件_34x26x6cm/prep_lid_labels_a4.pdf）",
+        default=Path("dist/03_定制双本档案箱量产总包_360x257x85_5层E瓦/02_自家打印_不干胶贴纸与周边贴/prep_lid_labels_a4.pdf"),
+        help="输出 PDF 路径",
     )
     parser.add_argument(
         "--url",

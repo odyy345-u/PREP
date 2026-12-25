@@ -31,11 +31,13 @@ import argparse
 from dataclasses import dataclass
 import re
 import subprocess
+import sys
 import tempfile
 from pathlib import Path
 import pypdf
 from weasyprint import HTML
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "legacy_boxes"))
 from build_std36x26x8_full_print import (
     COL_CREASE, COL_DIM, COL_INK, F_SANS, F_MONO,
     svg_code39, svg_hazard_stripes, svg_target_emblem, svg_reg_mark,
@@ -49,7 +51,7 @@ MM_TO_PT = 72.0 / 25.4
 # 其余所有文字与线条均严格锁定为纯单黑 DeviceCMYK (0, 0, 0, 1) = C0 M0 Y0 K100。
 COL_RICH_BLACK_SENTINEL = "#336699"
 
-DEFAULT_VENDOR_PDF = Path("飞机盒 内径 330×250×78mm 双E坑 5层.pdf")
+DEFAULT_VENDOR_PDF = Path(__file__).resolve().parents[2] / "assets/packaging/飞机盒 内径 330×250×78mm 双E坑 5层.pdf"
 
 
 @dataclass(frozen=True)
@@ -910,9 +912,9 @@ def main() -> None:
     args = parser.parse_args()
     if args.out_dir is None:
         args.out_dir = Path(
-            "dist/06_双本盒_商家定制刀图_360x257x85_5层E瓦/01_发给纸箱厂_1比1印前原稿_纯黑K100"
+            "dist/03_定制双本档案箱量产总包_360x257x85_5层E瓦/01_发给纸箱厂_1比1印前原稿_纯黑K100"
             if args.pure_k100
-            else "dist/06_双本盒_商家定制刀图_360x257x85_5层E瓦/01_发给纸箱厂_1比1印前原稿"
+            else "dist/03_定制双本档案箱量产总包_360x257x85_5层E瓦/01_发给纸箱厂_1比1印前原稿"
         )
     args.out_dir.mkdir(parents=True, exist_ok=True)
 

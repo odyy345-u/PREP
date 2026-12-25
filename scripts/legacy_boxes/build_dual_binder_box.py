@@ -1217,7 +1217,7 @@ def main() -> None:
     parser.add_argument(
         "--out-dir",
         type=Path,
-        default=Path("dist/05_双本盒_非标定制开模备选_33x25x7.6cm"),
+        default=Path("dist/04_历史与备选包装方案/C_双本盒_非标定制开模备选_33x25x7.6cm"),
         help="输出目录",
     )
     parser.add_argument(

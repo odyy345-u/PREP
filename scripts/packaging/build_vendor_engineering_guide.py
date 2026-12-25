@@ -17,9 +17,11 @@ PREP (Plural Response & Emergency Protocol)
 dist/06_双本盒_商家定制刀图_360x257x85_5层E瓦/04_工程图与装箱指引/prep_vendor_360x257x85_engineering_guide.pdf
 """
 
+import sys
 from pathlib import Path
 from weasyprint import HTML
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "legacy_boxes"))
 from build_std36x26x8_full_print import COL_INK, F_MONO, F_SANS, svg_hazard_stripes
 
 
@@ -746,7 +748,14 @@ def build_pdf(output: Path) -> None:
               <td class="mono">prep_sub_labels_kraft_a4_2up.pdf</td>
               <td>A4 浅色牛皮不干胶</td>
               <td>8 张（15套）</td>
-              <td>含核验签/图卡签 + 2×20×186书脊贴</td>
+              <td>核验签/图卡签 + 2×独立裁切书脊贴</td>
+            </tr>
+            <tr>
+              <td class="mono">02_周边贴纸</td>
+              <td class="mono">prep_merch_stickers_a4.pdf</td>
+              <td>A4 哑白防水 / 牛皮不干胶</td>
+              <td>15 张（15套）</td>
+              <td>整页17枚周边/Logo贴 · 免裁整张入盒</td>
             </tr>
             <tr>
               <td class="mono">03_白卡A6卡</td>
@@ -791,7 +800,7 @@ def main() -> None:
         "-o",
         "--output",
         type=Path,
-        default=Path("dist/06_双本盒_商家定制刀图_360x257x85_5层E瓦/04_工程图与装箱指引/prep_vendor_360x257x85_engineering_guide.pdf"),
+        default=Path("dist/03_定制双本档案箱量产总包_360x257x85_5层E瓦/04_工程图与装箱指引/prep_vendor_360x257x85_engineering_guide.pdf"),
         help="输出 PDF 路径",
     )
     args = parser.parse_args()

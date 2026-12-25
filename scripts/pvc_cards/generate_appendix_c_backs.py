@@ -3,7 +3,9 @@
 import os
 import html
 
-OUT_DIR = "appendix_c_backs"
+from pathlib import Path
+
+OUT_DIR = str(Path(__file__).resolve().parents[2] / "assets/appendix_c/backs_svg")
 os.makedirs(OUT_DIR, exist_ok=True)
 
 # 13 张卡片元数据：(编号, 标题, 模块分类, 兜底跳转提示, 主强调色)

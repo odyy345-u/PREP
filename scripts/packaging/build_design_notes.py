@@ -22,10 +22,12 @@ DOC.ID: PREP-REV01-NOTE
 """
 
 import argparse
+import sys
 from pathlib import Path
 import segno
 from weasyprint import HTML
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "legacy_boxes"))
 from build_std36x26x8_full_print import svg_hazard_stripes
 
 DEFAULT_URL = "https://openlist.odyy345.com/PREP"
@@ -630,7 +632,7 @@ def main() -> None:
         "-o",
         "--output",
         type=Path,
-        default=Path("prep_design_notes_rev01_a4.pdf"),
+        default=Path("dist/03_定制双本档案箱量产总包_360x257x85_5层E瓦/03_自家打印_盒内白卡与A6硬卡/prep_design_notes_rev01_a4.pdf"),
         help="输出 PDF 路径（默认 ./prep_design_notes_rev01_a4.pdf）",
     )
     args = parser.parse_args()

@@ -892,11 +892,17 @@ def build_pdf(
 
 
 def resolve_default_sig_image() -> Path:
-    for candidate in ("16601.jpeg", "16601.jpg"):
-        p = Path(candidate)
-        if p.exists():
-            return p
-    return Path("16601.jpeg")
+    repo_root = Path(__file__).resolve().parents[2]
+    for candidate in (
+        repo_root / "assets/packaging/16601.jpeg",
+        repo_root / "assets/packaging/16601.jpg",
+        Path("assets/packaging/16601.jpeg"),
+        Path("16601.jpeg"),
+        Path("16601.jpg"),
+    ):
+        if candidate.exists():
+            return candidate
+    return repo_root / "assets/packaging/16601.jpeg"
 
 
 def main() -> None:
@@ -947,7 +953,7 @@ def main() -> None:
     parser.add_argument("--location", type=str, default=DEFAULT_LOCATION, help="落款地点（默认 中国·哈尔滨）")
     parser.add_argument("--date", type=str, default=DEFAULT_DATE, help="落款日期（默认留空供手写，亦可传如 '2027 年 3 月 15 日'）")
     parser.add_argument("--url", type=str, default=DEFAULT_URL, help="二维码与数字仓库链接")
-    parser.add_argument("-o", "--output", type=Path, default=Path("dist/02_盒内卡纸与信函_白卡及A6硬卡/prep_first_batch_letter_signed_v6_a4.pdf"), help="输出 PDF 路径")
+    parser.add_argument("-o", "--output", type=Path, default=Path("dist/03_定制双本档案箱量产总包_360x257x85_5层E瓦/03_自家打印_盒内白卡与A6硬卡/prep_first_batch_letter_signed_v6_a4.pdf"), help="输出 PDF 路径")
     args = parser.parse_args()
 
     members = parse_members(args.members) or parse_members(DEFAULT_MEMBERS)

@@ -579,7 +579,7 @@ def main() -> None:
         "-o",
         "--output",
         type=Path,
-        default=Path("dist/03_单本盒不干胶套件_34x26x6cm/prep_sub_labels_kraft_a4_2up.pdf"),
+        default=Path("dist/04_历史与备选包装方案/A_单本盒不干胶套件_34x26x6cm/prep_sub_labels_kraft_a4_2up.pdf"),
         help="输出 PDF 路径",
     )
     args = parser.parse_args()

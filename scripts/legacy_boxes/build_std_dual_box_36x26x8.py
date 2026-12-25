@@ -1386,7 +1386,7 @@ def main() -> None:
     )
     parser.add_argument("--count", type=int, default=10, help="双本装套数（默认 10 套 = 容纳 20 本活页本）")
     parser.add_argument("--blank", action="store_true", help="仅生成 1 套编号留空通用版")
-    parser.add_argument("--out-dir", type=Path, default=Path("dist/04_双本盒_公版36x26x8cm免开模方案"), help="输出目录")
+    parser.add_argument("--out-dir", type=Path, default=Path("dist/04_历史与备选包装方案/B_双本盒_公版36x26x8cm免开模方案"), help="输出目录")
     args = parser.parse_args()
 
     sticker_dir = args.out_dir / "A_素面盒自印不干胶贴装版"
