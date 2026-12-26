@@ -25,8 +25,9 @@ from weasyprint.text.fonts import FontConfiguration
 
 
 def make_qr_svg(url: str) -> str:
-    """生成纯黑白、无白边、高容错(Q级)的内联 SVG 二维码。"""
+    """生成纯黑白、无白边、高容错(Q级)的内联 SVG 二维码（注入 viewBox 确保 100% 撑满容器）。"""
     qr = segno.make(url, error="q")
+    w_mod, h_mod = qr.symbol_size(border=0)
     buf = io.BytesIO()
     qr.save(
         buf,
@@ -37,7 +38,9 @@ def make_qr_svg(url: str) -> str:
         light=None,
         nl=False,
     )
-    return buf.getvalue().decode("utf-8")
+    raw = buf.getvalue().decode("utf-8")
+    raw = re.sub(r'\s(?:width|height|viewBox)="[^"]*"', "", raw)
+    return raw.replace("<svg", f'<svg viewBox="0 0 {w_mod} {h_mod}"', 1)
 
 
 def parse_numbers(start: int, end: int | None, total: int, numbers_arg: str | None) -> list[int]:
